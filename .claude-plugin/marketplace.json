@@ -1,14 +1,14 @@
 {
   "name": "predictus",
   "owner": {
-    "name": "avalonfiori"
+    "name": "Predictus"
   },
   "description": "Plugins internos do time de Ops/Sales da Predictus",
   "plugins": [
     {
       "name": "predictus-ops",
       "source": "./predictus-ops",
-      "description": "Ferramenta interna de Ops/Sales: pesquisa web profunda com citações, descoberta de empresas e pessoas, listas de leads B2B com e-mail validado, consulta e dedupe no HubSpot (somente leitura) e entrega em Google Sheets. Cada execução vira issue no Jira.",
+      "description": "Ferramenta interna de Ops/Sales: pesquisa web profunda com citações, descoberta de empresas e pessoas, listas de leads B2B com e-mail validado (agora, uma vez ou recorrentes), dedupe contra o HubSpot e contra o que o time já entregou, com acompanhamento no Jira.",
       "category": "productivity"
     }
   ]
