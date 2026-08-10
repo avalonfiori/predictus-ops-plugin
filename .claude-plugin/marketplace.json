@@ -1,0 +1,15 @@
+{
+  "name": "predictus",
+  "owner": {
+    "name": "avalonfiori"
+  },
+  "description": "Plugins do Predictus Agente Ops",
+  "plugins": [
+    {
+      "name": "predictus-ops",
+      "source": "./predictus-ops",
+      "description": "Opere a plataforma Predictus: HubSpot (read-only), Jira (plano de controle), busca web e delegação de tarefas duráveis — via MCP remoto.",
+      "category": "productivity"
+    }
+  ]
+}

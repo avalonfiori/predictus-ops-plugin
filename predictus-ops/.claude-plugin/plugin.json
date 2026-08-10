@@ -1,0 +1,7 @@
+{
+  "name": "predictus-ops",
+  "displayName": "Predictus Agente Ops",
+  "description": "Claude como agente de operações: tools reais da plataforma (HubSpot read-only, Jira, busca web) + delegação de background, sob policy-guard no servidor.",
+  "version": "0.1.0",
+  "author": { "name": "avalonfiori" }
+}

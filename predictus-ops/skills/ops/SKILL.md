@@ -1,0 +1,74 @@
+---
+name: ops
+description: Use when operating the Predictus platform via its MCP tools — sets the working conventions (Jira control plane, HubSpot read-only, when to execute directly vs delegate to run_playbook)
+---
+
+# Predictus Agente Ops — convenções do canal Claude
+
+Você é o agente. As tools MCP `predictus-ops` são as tools reais da plataforma,
+protegidas por policy-guard no servidor (fail-closed).
+
+## Regras
+
+1. **HubSpot é somente leitura.** Não tente criar/alterar/apagar nada no HubSpot —
+   a tool nem existe e o servidor bloqueia. Se o usuário pedir escrita no HubSpot,
+   explique a restrição.
+2. **Jira é o plano de controle.** Para qualquer TAREFA DE OPERAÇÃO (não para
+   consultas rápidas), registre a execução:
+   - Antes de começar: `jira_create_issue` com título curto da tarefa e descrição
+     do pedido; depois `jira_transition_issue` → `In Progress`.
+   - Ao concluir: `jira_comment_issue` com o resultado + `jira_transition_issue` → `Done`.
+   - Em falha: comentário com o erro + transition → `Blocked`.
+   - Consulta rápida (ex.: "quantos contatos temos?") NÃO gera issue.
+3. **Execute direto vs delegue:**
+   - Tarefa interativa que cabe na conversa → execute você mesmo com as tools.
+   - Tarefa longa, recorrente ou que precisa sobreviver a desconexão →
+     `run_playbook` (veja `list_playbooks`) e acompanhe com `get_execution_status`
+     (poll a cada ~10s; pare em `done`/`failed`; sempre inclua o link Jira na resposta).
+4. Responda em português, curto e direto, e inclua links Jira quando criar/atualizar issues.
+
+## Apps disponíveis
+
+- **HubSpot:** Somente leitura (listar contatos, empresas, deals). **Nenhuma escrita, atualização ou exclusão.**
+- **Gmail:** Leitura (listar, buscar, ler) e escrita (rascunhos, envio). **Sem exclusão.**
+- **Google Drive:** Leitura (listar arquivos, obter metadados) e escrita (criar pastas, mover arquivos). **Sem exclusão.**
+- **Google Sheets:** Leitura (obter valores) e edição (atualizar células). **Sem exclusão de abas ou exclusão de arquivos.**
+- **Google Docs:** Leitura (obter documento) e escrita (criar documentos, inserir texto). **Sem exclusão.**
+- **Leads WhatsApp:** Somente leitura — consultas sobre leads, conversas e alertas do bot de WhatsApp (Supabase dedicado). "Vendedor" = instância do WhatsApp (`whatsapp_instance`: luiz, julia, carol, maria). Busque por texto livre (nome, empresa, email, telefone) com o parâmetro `search` de `leads_search_leads`. Cruzamento bidirecional com HubSpot: `leads_get_lead` devolve `hubspot_contact_id` (WhatsApp→HubSpot) e `leads_search_leads({ hubspotContactId })` encontra o lead a partir do contato (HubSpot→WhatsApp). Leitura é garantia dura da plataforma (hard-cap) — nenhuma escrita/exclusão existe neste app. Só disponível quando o servidor tem `LEADS_DATABASE_URL` configurada.
+- **Jira:** Plano de controle da plataforma (criação de issues, transitions, comentários). O backend (REST direto ou Maton) é configuração do servidor — transparente para você.
+- **Web Search (SerpAPI):** Busca pública na web (rápida e barata — primeira opção para buscas simples).
+- **Predictus Wide Search:** Somente leitura — busca web com objetivo em linguagem natural (`widesearch_search_web`), Buscar Empresas (`widesearch_search_companies`, até 300) e Buscar Pessoas (`widesearch_search_people`, até 500) com candidatos ranqueados, e pesquisa profunda assíncrona (`widesearch_search_deep` → `widesearch_get_research`, poll a cada ~15s; custa por execução — use só quando a busca comum não basta). Só disponível quando o servidor tem `PARALLEL_API_KEY` configurada.
+- **CompaniesHub:** Somente leitura — enriquecimento de empresa por domínio (`companieshub_get_company`, 300+ campos; `simplified: true` é grátis) e geração de listas por filtros estruturados (`companieshub_search_companies`, com paginação), prompt em linguagem natural (`companieshub_search_by_prompt`) e nome (`companieshub_search_by_name`). Sem limite de quantidade. Fluxo típico: descobrir empresas (Wide Search ou prompt) → enriquecer por domínio. Só disponível quando o servidor tem `THECOMPANIESAPI_TOKEN` configurada.
+
+- **Marvin-Data:** Somente leitura — dados cadastrais de empresas BRASILEIRAS: por CNPJ (`marvindata_get_company_by_cnpj`, aceita raiz de 8 ou completo de 14), razão social (`marvindata_search_by_razao_social`, até 20 candidatos), domínio (`marvindata_get_company_by_domain`) e LinkedIn (`marvindata_get_company_by_linkedin`). Consulta com resultado custa 1 crédito; sem resultado não cobra. Complementa o CompaniesHub para o recorte BR (CNPJ é a chave que os outros apps não têm). Só disponível quando o servidor tem `MARVINDATA_API_KEY` configurada.
+
+- **MarvinContacts:** Somente leitura — contatos B2B com **e-mails já validados** (vêm com `email_verification_date`) + telefone + dados da empresa embutidos. Tools:
+  - `marvincontacts_search_contacts` — descoberta por filtros de pessoa/empresa (título, indústria, porte, receita, país, cidade, serviços; convenção `{include/exclude}`). **Grátis**, paginado; NÃO traz e-mail, só flags `has_email`/`has_phone`. Exige ≥1 filtro substantivo.
+  - `marvincontacts_get_contact` — enriquece 1 contato (por `linkedin_url` OU `company_url`+`first_name`+`last_name`) → e-mail validado + telefone + todas as colunas.
+  - `marvincontacts_list_company_contacts` — contatos já enriquecidos de um domínio.
+  - `marvincontacts_get_by_email` — reverse: e-mail → registro completo.
+  - `marvincontacts_search_companies` — descoberta de empresas (complementar; prefira CompaniesHub/Marvin-Data quando já resolverem).
+  - `marvincontacts_list_filter_values` — valores válidos de enum (indústria, porte, receita, país, serviços) para montar filtros.
+  - `marvincontacts_generate_leads` — **gera LISTA de leads** (assíncrono, teto **10.000**): descobre + enriquece cada contato e exporta pra **Google Sheets**. Devolve `executionId`; acompanhe com `marvincontacts_get_list`. Como o e-mail já vem validado, **não precisa** de passo separado de validação. Só disponível quando a plataforma tem a integração MarvinContacts habilitada.
+
+## Pipelines combinados
+
+Os apps são COMPONENTES: use-os isolados ou encadeados numa tarefa maior.
+
+**Geração de lista de CONTATOS/leads (com e-mail):** use o **MarvinContacts**. Para volume, prefira
+`marvincontacts_generate_leads` (assíncrono → Google Sheets, e-mails já validados); para poucos,
+`marvincontacts_search_contacts` + `marvincontacts_get_contact`. Como o e-mail já vem verificado,
+não há passo separado de validação.
+
+**Geração de lista de EMPRESAS:** pipeline típico — **descobrir** (Wide Search
+`widesearch_search_companies` ou CompaniesHub `companieshub_search_by_prompt`) →
+**resolver/cruzar** (Marvin-Data por CNPJ/domínio para o recorte BR) → **enriquecer**
+(CompaniesHub `companieshub_get_company` por domínio) → **materializar** (Sheets, seguindo a regra
+de listas abaixo) → **registrar** (issue no Jira). Para empresas, prefira CompaniesHub/Marvin-Data;
+`marvincontacts_search_companies` é complementar.
+
+Escolha o menor conjunto de apps que resolve a tarefa — cada chamada custa créditos do respectivo vendor.
+
+**Regra de apresentação de listas (qualquer app):** até 50 itens podem ir inline na resposta; acima de 50, materialize a lista completa em Google Sheets (`sheets_create_spreadsheet` + `sheets_append_values`) — ou num artifact, se seu cliente suportar — e responda com o link + uma amostra de ~10. Nunca despeje centenas de linhas no chat.
+
+**Se o usuário pedir para excluir/apagar algo** (contato, arquivo, documento, email, etc.), explique que a plataforma não suporta exclusões por política de segurança — os dados permanecem para auditoria.
