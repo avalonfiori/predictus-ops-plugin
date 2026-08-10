@@ -4,7 +4,7 @@
 -->
 <div align="center">
 
-<img src="assets/logo.png" alt="Predictus" height="72">
+<img src="assets/logo.svg" alt="Predictus" height="64">
 
 # Predictus Ops
 
