@@ -1,7 +1,7 @@
 {
   "name": "predictus-ops",
-  "displayName": "Predictus Agente Ops",
-  "description": "Claude como agente de operações: tools reais da plataforma (HubSpot read-only, Jira, busca web) + delegação de background, sob policy-guard no servidor.",
+  "displayName": "Predictus Ops & Sales",
+  "description": "Uso interno da Predictus (Ops/Sales). Pesquisa web avançada: busca semântica, descoberta de empresas e pessoas por critério em linguagem natural e pesquisa profunda multi-hop com citações. Prospecção e enriquecimento de leads B2B com e-mail validado (MarvinContacts, CompaniesHub, Marvin-Data). Consulta ao HubSpot e dedupe por e-mail antes de tratar lead como novo — somente leitura, sem escrita. Entrega em Google Sheets/Docs/Drive, rascunhos no Gmail e consulta aos leads do WhatsApp. Tarefas longas rodam em background e cada execução vira issue no Jira, sob guardrails aplicados no servidor.",
   "version": "0.1.0",
   "author": { "name": "avalonfiori" }
 }

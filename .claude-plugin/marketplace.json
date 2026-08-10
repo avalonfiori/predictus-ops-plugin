@@ -3,12 +3,12 @@
   "owner": {
     "name": "avalonfiori"
   },
-  "description": "Plugins do Predictus Agente Ops",
+  "description": "Plugins internos do time de Ops/Sales da Predictus",
   "plugins": [
     {
       "name": "predictus-ops",
       "source": "./predictus-ops",
-      "description": "Opere a plataforma Predictus: HubSpot (read-only), Jira (plano de controle), busca web e delegação de tarefas duráveis — via MCP remoto.",
+      "description": "Ferramenta interna de Ops/Sales: pesquisa web profunda com citações, descoberta de empresas e pessoas, listas de leads B2B com e-mail validado, consulta e dedupe no HubSpot (somente leitura) e entrega em Google Sheets. Cada execução vira issue no Jira.",
       "category": "productivity"
     }
   ]

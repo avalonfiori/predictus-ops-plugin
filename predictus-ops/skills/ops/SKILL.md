@@ -64,6 +64,10 @@ Os apps são COMPONENTES: use-os isolados ou encadeados numa tarefa maior.
 `marvincontacts_search_contacts` + `marvincontacts_get_contact`. Como o e-mail já vem verificado,
 não há passo separado de validação.
 
+**Pedido com recorrência ou data** ("toda segunda", "sexta que vem", "todo dia 1") → use a skill
+`agendamentos`: a solicitação vira config salva, com dedupe automático, entrega por e-mail e
+acompanhamento no Jira. Não improvise um cron nem prometa recorrência sem criar o agendamento.
+
 **Dedupe obrigatório contra o CRM.** Todo lead gerado/buscado passa por
 `hubspot_search_contacts_by_email` **antes** de ser apresentado como novo ou proposto para criação.
 Mande os e-mails em lotes de até 100 e classifique o resultado:
