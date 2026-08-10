@@ -43,6 +43,13 @@ cortar o que não quiser. Números e regras na skill `ops`.
 **Cron é UTC.** O Brasil é UTC−3: "toda segunda às 8h de Brasília" é `0 11 * * 1`. Diga o horário
 local ao confirmar, para o usuário não ser surpreendido.
 
+**Sempre devolva a issue do Jira junto da confirmação.** `schedules_create` responde só com o
+agendamento — a issue de cada rodada nasce no worker, segundos depois. No modo `now`, use o
+`executionId` retornado e faça o primeiro `marvincontacts_get_list` em ~10s: o `jiraUrl` já vem.
+Nos modos `once`/`recurring`, diga qual é o próximo horário e que a issue aparece quando a rodada
+começar — e cite o link assim que ela existir. Sem o número da issue o usuário não tem como
+acompanhar nem cobrar; é ele que fecha o ciclo, não a planilha.
+
 ## 3. Regras de dedupe
 
 Ligadas por padrão, e é isso que você deve recomendar:
