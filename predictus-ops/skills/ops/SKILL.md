@@ -30,6 +30,10 @@ protegidas por policy-guard no servidor (fail-closed).
 ## Apps disponíveis
 
 - **HubSpot:** Somente leitura (listar contatos, empresas, deals). **Nenhuma escrita, atualização ou exclusão.**
+  Para saber se alguém **já existe** na base, use `hubspot_search_contacts_by_email` (até 100 e-mails
+  por chamada, varre a base inteira e devolve `found` + `missing`). **Nunca** conclua ausência a partir
+  de `hubspot_list_contacts`: ele só pagina a base (máx. 100 por página) e não filtra — não achar ali
+  não significa que o contato não exista.
 - **Gmail:** Leitura (listar, buscar, ler) e escrita (rascunhos, envio). **Sem exclusão.**
 - **Google Drive:** Leitura (listar arquivos, obter metadados) e escrita (criar pastas, mover arquivos). **Sem exclusão.**
 - **Google Sheets:** Leitura (obter valores) e edição (atualizar células). **Sem exclusão de abas ou exclusão de arquivos.**
@@ -59,6 +63,16 @@ Os apps são COMPONENTES: use-os isolados ou encadeados numa tarefa maior.
 `marvincontacts_generate_leads` (assíncrono → Google Sheets, e-mails já validados); para poucos,
 `marvincontacts_search_contacts` + `marvincontacts_get_contact`. Como o e-mail já vem verificado,
 não há passo separado de validação.
+
+**Dedupe obrigatório contra o CRM.** Todo lead gerado/buscado passa por
+`hubspot_search_contacts_by_email` **antes** de ser apresentado como novo ou proposto para criação.
+Mande os e-mails em lotes de até 100 e classifique o resultado:
+
+- `found` → **já é contato**: não trate como lead novo; cite o contato existente.
+- `missing` → realmente novo.
+
+Nunca afirme "não existe no HubSpot" sem ter rodado essa busca. Se a lista veio do
+`marvincontacts_generate_leads` (Sheets), rode o dedupe sobre a coluna de e-mail da planilha.
 
 **Geração de lista de EMPRESAS:** pipeline típico — **descobrir** (Wide Search
 `widesearch_search_companies` ou CompaniesHub `companieshub_search_by_prompt`) →
