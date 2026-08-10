@@ -19,7 +19,7 @@ Pacote com **skills** + **connector MCP remoto**. Auth do connector: **OAuth no 
 /plugin marketplace add PredictusOps/predictus-ops-plugin
 /plugin install predictus-ops@predictus
 ```
-A URL do MCP já vem embutida no `.mcp.json` (`https://predictus-agent-ops.herokuapp.com/mcp`) —
+A URL do MCP já vem embutida no `.mcp.json` (`https://predictus-agent-ops-7a6959015ef9.herokuapp.com/mcp`) —
 o cliente não configura nada. Só autentica quando o Claude pedir Connect/Authenticate.
 
 Para apontar para outro ambiente (dev/staging), sobrescreva:
@@ -30,7 +30,7 @@ export PREDICTUS_MCP_URL=http://127.0.0.1:3000
 ### Conta de usuário
 Admin cria o usuário (sem self-signup):
 ```bash
-npx predictus login --url https://predictus-agent-ops.herokuapp.com -u root
+npx predictus login --url https://predictus-agent-ops-7a6959015ef9.herokuapp.com -u root
 npx predictus users create -u voce
 ```
 

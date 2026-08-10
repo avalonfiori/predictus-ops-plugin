@@ -2,7 +2,7 @@
   "mcpServers": {
     "predictus-ops": {
       "type": "http",
-      "url": "${PREDICTUS_MCP_URL:-https://predictus-agent-ops.herokuapp.com}/mcp"
+      "url": "${PREDICTUS_MCP_URL:-https://predictus-agent-ops-7a6959015ef9.herokuapp.com}/mcp"
     }
   }
 }
