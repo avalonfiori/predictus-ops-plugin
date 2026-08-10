@@ -12,9 +12,17 @@
 Google Workspace, enriquecimento de leads e busca web — dentro do Cowork, do Claude Desktop
 ou do Claude Code.
 
-<sub>Plugin oficial · mantido pela Predictus · v0.1.0</sub>
+<sub>Ferramenta interna · mantida pela Predictus · v0.1.0</sub>
 
 </div>
+
+> [!IMPORTANT]
+> **Uso interno da Predictus.** Este plugin existe para a operação da equipe Predictus e
+> não é um produto comercial: não é destinado a uso externo, revenda, redistribuição ou
+> integração por terceiros. O repositório é público apenas porque a instalação de plugins
+> no Claude exige um repositório Git acessível — isso **não** o torna aberto para uso geral.
+> Sem uma conta Predictus, o plugin não faz nada: todas as ferramentas exigem autorização
+> no servidor da Predictus.
 
 ---
 
@@ -37,8 +45,8 @@ ou do Claude Code.
 Nos dois casos, o **Connect** abre o login da Predictus no navegador. Autorize e pronto —
 não há URL, chave ou token para configurar.
 
-> **Pré-requisito:** uma conta Predictus. As contas são criadas pelo administrador da sua
-> equipe; não existe cadastro self-service.
+> **Pré-requisito:** uma conta Predictus. As contas são criadas pelo administrador da
+> plataforma; não existe cadastro self-service.
 
 ---
 
@@ -78,6 +86,8 @@ não há URL, chave ou token para configurar.
 
 ## Suporte
 
-Problemas de acesso ou de conexão: fale com o administrador da plataforma na sua equipe.
+Problemas de acesso ou de conexão: fale com o administrador da plataforma na Predictus.
+Não há suporte para uso fora da equipe.
 
-<sub>© Predictus. Uso restrito a clientes e equipes autorizadas.</sub>
+<sub>© Predictus. Todos os direitos reservados. Ferramenta interna — sem licença de uso,
+cópia, modificação ou distribuição para terceiros.</sub>
