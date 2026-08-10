@@ -4,13 +4,13 @@
 -->
 <div align="center">
 
-<img src="assets/logo.png" alt="Predictus" height="48">
+<img src="assets/logo.png" alt="Predictus" height="72">
 
 # Predictus Ops
 
-**O Claude operando a Predictus.** Skills + tools reais da plataforma — HubSpot, Jira,
-Google Workspace, enriquecimento de leads e busca web — dentro do Cowork, do Claude Desktop
-ou do Claude Code.
+**O Claude operando a Predictus.** Pesquisa web avançada, listas de leads B2B com e-mail
+validado, dedupe contra o HubSpot e agendamento recorrente — dentro do Cowork, do Claude
+Desktop ou do Claude Code.
 
 <sub>Ferramenta interna · mantida pela Predictus · v0.1.0</sub>
 
@@ -59,6 +59,7 @@ não há URL, chave ou token para configurar.
 | `ops` | Como o agente opera: Jira como plano de controle, quando agir direto e quando delegar para background |
 | `ping` | Verificação ponta-a-ponta da plataforma (cria issue, lê HubSpot, conclui) |
 | `setup` | Guia de conexão e diagnóstico de problemas de login |
+| `agendamentos` | Listas agora, uma vez ou recorrentes — com dedupe, entrega por e-mail e acompanhamento no Jira |
 
 ### Aplicações conectadas
 
@@ -70,6 +71,12 @@ não há URL, chave ou token para configurar.
 | Leads WhatsApp | Somente leitura |
 | Predictus Wide Search · CompaniesHub · Marvin-Data · MarvinContacts | Somente leitura |
 | Busca web | Somente leitura |
+
+### Agendamento de listas
+
+Peça em linguagem natural ("toda segunda, diretores de RH em varejo SP, sem repetir"). O agente
+traduz em config, confirma com você e salva. Cada rodada corta quem já está no HubSpot e quem já
+foi entregue ao time, entrega planilha + e-mail e registra tudo numa issue do Jira.
 
 ---
 
