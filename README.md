@@ -31,14 +31,14 @@ ou do Claude Code.
 ### Cowork · Claude Desktop
 
 1. **Customize → Plugins → Add marketplace**
-2. Informe `avalonfiori/predictus-ops-plugin`
+2. Informe `PredictusOps/predictus-ops-plugin`
 3. **Install** em **predictus-ops**
 4. No connector `predictus-ops`, clique **Connect**
 
 ### Claude Code
 
 ```
-/plugin marketplace add avalonfiori/predictus-ops-plugin
+/plugin marketplace add PredictusOps/predictus-ops-plugin
 /plugin install predictus-ops@predictus
 ```
 
