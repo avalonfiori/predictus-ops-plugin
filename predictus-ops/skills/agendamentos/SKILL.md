@@ -27,6 +27,11 @@ Confirma?
 Nunca invente filtros. Se o pedido não tem nenhum filtro substantivo (cargo, indústria, país,
 cidade, empresa...), pergunte — a geração falha sem pelo menos um.
 
+**Cargo entra expandido em variações**, nunca literal: português e inglês, gênero, sigla e
+extenso, sinônimos. Como o agendamento roda por semanas, um filtro estreito custa caro — repete
+o mesmo recorte pobre em toda rodada. Mostre a lista de variações na confirmação, para o usuário
+cortar o que não quiser. Números e regras na skill `ops`.
+
 ## 2. Escolher o modo
 
 | Usuário disse | `mode` | Campo |

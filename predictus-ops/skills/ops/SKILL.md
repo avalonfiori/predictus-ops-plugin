@@ -68,6 +68,32 @@ não há passo separado de validação.
 `agendamentos`: a solicitação vira config salva, com dedupe automático, entrega por e-mail e
 acompanhamento no Jira. Não improvise um cron nem prometa recorrência sem criar o agendamento.
 
+**Cargo nunca vai literal — expanda em variações.** Os filtros de `title` casam o texto do cargo
+como ele está na base, e dentro da mesma dimensão os valores de `include` são **OR**. Pedir só o
+que o usuário falou joga fora a maior parte dos contatos.
+
+Medido na base real (Brasil, com e-mail):
+
+| `include` | Contatos |
+|---|---|
+| `["Diretor de RH"]` | 33 |
+| `["Diretor de RH", "Diretora de RH", "HR Director", "Human Resources Director", "People Director", "Head of People", "Diretor de Recursos Humanos"]` | **535** |
+
+O pedido literal traz **6%** do que existe. Ao montar `title.include`, cubra:
+
+- **Português e inglês** — bases B2B misturam os dois, mesmo em empresas brasileiras
+- **Gênero** — "Diretor" e "Diretora" são strings diferentes
+- **Sigla e extenso** — "RH" e "Recursos Humanos"
+- **Sinônimos do cargo** — RH ≈ People, Talent, Human Resources; TI ≈ IT, Tecnologia, Engineering
+- **Formas de chefia equivalentes** — "Head of", "VP of", "Chefe de" quando fizer sentido
+
+**Não misture senioridade.** "Gerente de RH" tem 440 contatos, mas gerente não é diretor — só
+inclua se o usuário pediu o nível ou aceitou ampliar. Quando estiver em dúvida entre ampliar e
+manter o recorte, **mostre a lista de variações antes de rodar** e deixe o usuário cortar.
+
+Use `title.exclude` para tirar falso positivo previsível ("Assistente", "Estagiário", "Analista")
+quando a busca por senioridade alta trouxer ruído.
+
 **Dedupe obrigatório contra o CRM.** Todo lead gerado/buscado passa por
 `hubspot_search_contacts_by_email` **antes** de ser apresentado como novo ou proposto para criação.
 Mande os e-mails em lotes de até 100 e classifique o resultado:
