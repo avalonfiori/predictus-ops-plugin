@@ -1,25 +1,83 @@
-# Predictus Ops — plugin Claude
+<!--
+  Conteúdo gerado automaticamente. Alterações feitas aqui são sobrescritas
+  na próxima publicação. Edite na origem, em claude-plugin/predictus-ops.
+-->
+<div align="center">
 
-Distribuição pública do plugin **predictus-ops** (skills + connector MCP).
-Código-fonte da plataforma: repositório privado da Predictus.
+<img src="assets/logo.png" alt="Predictus" height="48">
 
-## Instalar
+# Predictus Ops
 
-**Claude Code**
+**O Claude operando a Predictus.** Skills + tools reais da plataforma — HubSpot, Jira,
+Google Workspace, enriquecimento de leads e busca web — dentro do Cowork, do Claude Desktop
+ou do Claude Code.
+
+<sub>Plugin oficial · mantido pela Predictus · v0.1.0</sub>
+
+</div>
+
+---
+
+## Instalação
+
+### Cowork · Claude Desktop
+
+1. **Customize → Plugins → Add marketplace**
+2. Informe `avalonfiori/predictus-ops-plugin`
+3. **Install** em **predictus-ops**
+4. No connector `predictus-ops`, clique **Connect**
+
+### Claude Code
 
 ```
 /plugin marketplace add avalonfiori/predictus-ops-plugin
 /plugin install predictus-ops@predictus
 ```
 
-**Cowork / Claude Desktop**
+Nos dois casos, o **Connect** abre o login da Predictus no navegador. Autorize e pronto —
+não há URL, chave ou token para configurar.
 
-Customize → Plugins → Add marketplace → `avalonfiori/predictus-ops-plugin` → Install **predictus-ops**.
+> **Pré-requisito:** uma conta Predictus. As contas são criadas pelo administrador da sua
+> equipe; não existe cadastro self-service.
 
-Depois clique **Connect** no connector `predictus-ops`: o browser abre o login Predictus
-(usuário criado pelo admin — não há self-signup). Autorize e as skills + tools ficam ativas.
+---
 
-Este repositório não contém segredo algum: o acesso às tools é autorizado por **OAuth 2.1**
-no servidor da Predictus.
+## O que vem no plugin
 
-Versão: 0.1.0 — gerado por `scripts/publish-plugin.mjs` no repo privado. Não edite aqui.
+### Skills
+
+| Skill | Para quê |
+|---|---|
+| `ops` | Como o agente opera: Jira como plano de controle, quando agir direto e quando delegar para background |
+| `ping` | Verificação ponta-a-ponta da plataforma (cria issue, lê HubSpot, conclui) |
+| `setup` | Guia de conexão e diagnóstico de problemas de login |
+
+### Aplicações conectadas
+
+| Aplicação | Acesso |
+|---|---|
+| HubSpot | Somente leitura |
+| Jira | Leitura e escrita (plano de controle) |
+| Gmail · Drive · Sheets · Docs | Leitura e escrita, sem exclusão |
+| Leads WhatsApp | Somente leitura |
+| Predictus Wide Search · CompaniesHub · Marvin-Data · MarvinContacts | Somente leitura |
+| Busca web | Somente leitura |
+
+---
+
+## Segurança
+
+- **OAuth 2.1** com PKCE — a autorização acontece no servidor da Predictus, no seu navegador.
+- **Nenhum segredo neste repositório.** O plugin contém apenas as skills e o endereço do
+  servidor; sem credenciais, sem tokens.
+- **Guardrails no servidor.** Toda chamada de ferramenta passa por uma política central e
+  falha fechada — restrições como “HubSpot é somente leitura” não dependem do cliente.
+- **Auditoria.** Cada execução vira uma issue no Jira.
+
+---
+
+## Suporte
+
+Problemas de acesso ou de conexão: fale com o administrador da plataforma na sua equipe.
+
+<sub>© Predictus. Uso restrito a clientes e equipes autorizadas.</sub>
