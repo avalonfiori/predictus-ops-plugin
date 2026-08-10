@@ -55,6 +55,8 @@ protegidas por policy-guard no servidor (fail-closed).
   - `marvincontacts_list_filter_values` — valores válidos de enum (indústria, porte, receita, país, serviços) para montar filtros.
   - `marvincontacts_generate_leads` — **gera LISTA de leads** (assíncrono, teto **10.000**): descobre + enriquece cada contato e exporta pra **Google Sheets**. Devolve `executionId`; acompanhe com `marvincontacts_get_list`. Como o e-mail já vem validado, **não precisa** de passo separado de validação. Só disponível quando a plataforma tem a integração MarvinContacts habilitada.
 
+- **Lead Score (Predictus):** pontuação de 0 a 100 de lead B2B, por modelo de ML treinado no histórico real de vendas — enriquece a empresa por LinkedIn e Receita Federal. `leadscore_get_lead` para um lead; `leadscore_create_batch` + `leadscore_get_batch` (poll a cada ~30s) para listas, teto de 500. Só disponível quando o servidor tem `LEADSCORE_API_KEY` configurada.
+
 ## Pipelines combinados
 
 Os apps são COMPONENTES: use-os isolados ou encadeados numa tarefa maior.
@@ -93,6 +95,36 @@ manter o recorte, **mostre a lista de variações antes de rodar** e deixe o usu
 
 Use `title.exclude` para tirar falso positivo previsível ("Assistente", "Estagiário", "Analista")
 quando a busca por senioridade alta trouxer ruído.
+
+**Lead score: leia a classificação, não só o número.** 70-100 = SQL (prioridade comercial),
+40-69 = MQL (nutrir), 0-39 = Lead. Um lead pode voltar com `desfecho: "scored"` e ainda estar
+desqualificado (ex.: empresa baixada na Receita) — por isso as tools devolvem o campo
+**`aproveitavel`** já calculado. Use ele para filtrar, não `desfecho`.
+
+Ao pontuar, **mande nome e cargo sempre que tiver**: sem nome a checagem de e-mail robô não
+roda, e o cargo detecta contato de RH, que pesa no modelo. Se tiver CNPJ **e** domínio, mande os
+dois — só CNPJ traz apenas o cadastro da Receita e pontua mais baixo por falta de informação.
+
+Cada lead custa dinheiro (consulta LinkedIn, Receita e IA). Acima de ~5 leads, use o lote —
+nunca dispare chamadas síncronas em rajada. Nada é gravado no HubSpot.
+
+**Lead score: leia a classificação, não só o número.** 70-100 = SQL (prioridade comercial),
+40-69 = MQL (nutrir), 0-39 = Lead. O score é o percentil de receita esperada — 78 significa
+"entre os 22% melhores leads que já entraram".
+
+Um lead pode voltar com `desfecho: "scored"` e **ainda assim estar desqualificado** (ex.: empresa
+baixada na Receita). Por isso as tools devolvem o campo **`aproveitavel`** já calculado — filtre
+por ele, nunca por `desfecho`.
+
+Ao pontuar:
+
+- **Mande nome e cargo sempre que tiver.** Sem nome, a checagem de e-mail robô não roda; sem
+  cargo, perde-se a detecção de contato de RH, que pesa no modelo.
+- **Tendo CNPJ e domínio, mande os dois.** Só o CNPJ traz apenas o cadastro da Receita e pontua
+  mais baixo por falta de informação, não por ser pior empresa.
+- **Acima de ~5 leads, use o lote.** Cada lead custa consulta a LinkedIn, Receita e IA — rajada de
+  chamadas síncronas é desperdício. 500 leads levam ~20-25 min.
+- Nada é gravado no HubSpot: pontuar não cria contato nem alimenta o treino do modelo.
 
 **Dedupe obrigatório contra o CRM.** Todo lead gerado/buscado passa por
 `hubspot_search_contacts_by_email` **antes** de ser apresentado como novo ou proposto para criação.
