@@ -22,10 +22,9 @@ Pacote com **skills** + **connector MCP remoto**. Auth do connector: **OAuth no 
 A URL do MCP já vem embutida no `.mcp.json` (`https://predictus-agent-ops-7a6959015ef9.herokuapp.com/mcp`) —
 o cliente não configura nada. Só autentica quando o Claude pedir Connect/Authenticate.
 
-Para apontar para outro ambiente (dev/staging), sobrescreva:
-```bash
-export PREDICTUS_MCP_URL=http://127.0.0.1:3000
-```
+Para apontar para outro ambiente (dev/staging), edite `url` em `.mcp.json` diretamente
+(a UI de "conector personalizado" do claude.ai não resolve sintaxe de shell tipo
+`${VAR:-default}` — precisa ser uma URL literal começando com `https://`).
 
 ### Conta de usuário
 Admin cria o usuário (sem self-signup):

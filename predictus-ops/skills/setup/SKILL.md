@@ -10,9 +10,10 @@ O plugin traz **skills** + um **connector MCP remoto**. A autenticação é **OA
 ## Passos
 
 1. Confirme que o connector `predictus-ops` aparece em Customize → Connectors (ou em `/mcp` no Claude Code).
-2. A URL do MCP deve ser a origem pública do app + `/mcp`  
-   (ex.: `https://<seu-app>.herokuapp.com/mcp`).  
-   No Claude Code, defina `PREDICTUS_MCP_URL=https://<seu-app>.herokuapp.com` se o `.mcp.json` usar essa variável.
+2. A URL do MCP deve ser a origem pública do app + `/mcp`, como uma string **literal**
+   (ex.: `https://<seu-app>.herokuapp.com/mcp`) — a UI de "conector personalizado" do
+   claude.ai não resolve sintaxe de shell tipo `${VAR:-default}`, então o `.mcp.json`
+   do plugin não deve usar essa forma.
 3. Clique **Connect** / **Authenticate**.
 4. No browser: entre com **usuário e senha** Predictus (criados pelo admin) e clique **Autorizar**.
 5. Volte ao Claude. Valide com uma tool leve, por exemplo `list_playbooks`, ou siga a skill `ping`.
