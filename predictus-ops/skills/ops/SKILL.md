@@ -75,10 +75,13 @@ protegidas por policy-guard no servidor (fail-closed).
 
 Os apps são COMPONENTES: use-os isolados ou encadeados numa tarefa maior.
 
-**Geração de lista de CONTATOS/leads (com e-mail):** use o **MarvinContacts**. Para volume, prefira
-`marvincontacts_generate_leads` (assíncrono → Google Sheets, e-mails já validados); para poucos,
-`marvincontacts_search_contacts` + `marvincontacts_get_contact`. Como o e-mail já vem verificado,
-não há passo separado de validação.
+**Geração de lista de CONTATOS/leads (com e-mail):** use o **MarvinContacts**. SEMPRE que o resultado
+for uma lista de contatos B2B com e-mail — qualquer tamanho — use `marvincontacts_generate_leads`
+(assíncrono → Google Sheets, e-mails já validados, dedupe automático, salva na pasta compartilhada
+da Predictus e entrega por e-mail). Não recrie esse fluxo manualmente com `sheets_create_spreadsheet`.
+Para poucos contatos pontuais (sem salvar em planilha), `marvincontacts_search_contacts` +
+`marvincontacts_get_contact` é aceitável. Como o e-mail já vem verificado, não há passo separado de
+validação.
 
 **Pedido com recorrência ou data** ("toda segunda", "sexta que vem", "todo dia 1") → use a skill
 `agendamentos`: a solicitação vira config salva, com dedupe automático, entrega por e-mail e
@@ -160,5 +163,10 @@ de listas abaixo) → **registrar** (issue no Jira). Para empresas, prefira Comp
 Escolha o menor conjunto de apps que resolve a tarefa — cada chamada custa créditos do respectivo vendor.
 
 **Regra de apresentação de listas (qualquer app):** até 50 itens podem ir inline na resposta; acima de 50, materialize a lista completa em Google Sheets (`sheets_create_spreadsheet` + `sheets_append_values`) — ou num artifact, se seu cliente suportar — e responda com o link + uma amostra de ~10. Nunca despeje centenas de linhas no chat.
+
+**Toda planilha criada manualmente deve ser salva na pasta compartilhada da Predictus.** Após
+`sheets_create_spreadsheet`, chame `drive_move_file` com `targetFolderId: 1niXLkC1su8Eu6d4k2zRtGIpLkQH9E4vF`.
+Planilhas de leads B2B com e-mail já vão para a pasta automaticamente quando usam
+`marvincontacts_generate_leads` — não precisa mover nesse caso.
 
 **Se o usuário pedir para excluir/apagar algo** (contato, arquivo, documento, email, etc.), explique que a plataforma não suporta exclusões por política de segurança — os dados permanecem para auditoria.
