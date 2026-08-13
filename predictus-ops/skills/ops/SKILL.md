@@ -67,7 +67,7 @@ protegidas por policy-guard no servidor (fail-closed).
   - `marvincontacts_get_by_email` — reverse: e-mail → registro completo.
   - `marvincontacts_search_companies` — descoberta de empresas (complementar; prefira CompaniesHub/Marvin-Data quando já resolverem).
   - `marvincontacts_list_filter_values` — valores válidos de enum (indústria, porte, receita, país, serviços) para montar filtros.
-  - `marvincontacts_generate_leads` — **gera LISTA de leads** (assíncrono, teto **10.000**): descobre + enriquece cada contato e exporta pra **Google Sheets**. Devolve `executionId`; acompanhe com `marvincontacts_get_list`. Como o e-mail já vem validado, **não precisa** de passo separado de validação. Só disponível quando a plataforma tem a integração MarvinContacts habilitada.
+  - `marvincontacts_generate_leads` — **gera LISTA de leads** (assíncrono, teto **25.000**): descobre + enriquece cada contato e exporta pra **Google Sheets**. Devolve `executionId`; acompanhe com `marvincontacts_get_list`. Como o e-mail já vem validado, **não precisa** de passo separado de validação. Só disponível quando a plataforma tem a integração MarvinContacts habilitada.
 
 - **Lead Score (Predictus):** pontuação de 0 a 100 de lead B2B, por modelo de ML treinado no histórico real de vendas — enriquece a empresa por LinkedIn e Receita Federal. `leadscore_get_lead` para um lead; `leadscore_create_batch` + `leadscore_get_batch` (poll a cada ~30s) para listas, teto de 500. Só disponível quando o servidor tem `LEADSCORE_API_KEY` configurada.
 
