@@ -76,14 +76,14 @@ a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Da
      com a skill `estudo-relatorio` e/ou `estudo-apresentacao` (Artifact branded; o usuário exporta
      PDF). Cabe na conversa, custo ~zero de IA.
    - **Qualitativo / dossiê** → `run_playbook` `estudo_mercado` (assíncrono: baixa o recorte,
-     classifica com IA, **enriquece as empresas rés por CNPJ via MarvinCompanies**, gera o dataset).
+     classifica com IA, **enriquece em lote (batch de CNPJ) as empresas do polo escolhido via MarvinCompanies — cobertura ~100%**, gera o dataset).
      Avise: "isso classifica ~N processos com IA, roda em segundo plano". Acompanhe com
      `get_execution_status` (~10s). Ao concluir, renderize `estudo-relatorio` + `estudo-apresentacao`
      + `estudo-dossie` a partir do dataset entregue.
    - **Antes de renderizar, dê densidade:** levante **contexto de fora dos autos** que enquadra o
      tema (tamanho de mercado, marco regulatório, dados setoriais) com `serpapi_search`/Wide Search e
      **cite as fontes** — é o que separa um relatório Predictus de uma planilha. E use o bloco
-     `empresasRes` (razão social + porte, do MarvinCompanies) para a análise de **quem são as rés**.
+     `empresasRes`/`empresasPerfil` (razão social + porte, do MarvinCompanies) para a análise de **quem são as empresas** (do polo escolhido — rés no passivo, devedoras no ativo).
 5. **Concluir a issue:** comentário com os links (dataset/planilha/artifacts) + `Done`.
 
 ## Montando o recorte (query ES)
@@ -135,8 +135,9 @@ etc.) sai de classificação por IA sobre o texto do processo. **Não existe sch
 define as dimensões no escopo (passo 1) conforme a finalidade do estudo e as passa ao playbook como
 `classificationSpec` (id + descrição + tipo/valores de cada dimensão; e, se houver dossiê, os
 fatores de criticidade com pesos). Roda no `run_playbook` `estudo_mercado`, nunca nas tools
-síncronas. Enriquecimento das empresas rés (CNPJ → cadastro) usa `marvindata_get_company_by_cnpj`
-sobre `partes.cnpjRaiz` do polo PASSIVO.
+síncronas. O enriquecimento das empresas (CNPJ → cadastro) roda **em lote (batch de CNPJ)** sobre
+`partes.cnpjRaiz` do **polo escolhido** (`poloEmpresas`: ATIVO na recuperação/execução, PASSIVO no
+litígio de consumo) — cobre ~todo o polo (cobertura em `empresasPerfil.cobertura`).
 
 ## Apresentação
 
