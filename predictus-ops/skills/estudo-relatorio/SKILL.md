@@ -101,8 +101,8 @@ análise ancorada**:
 8. **A matéria** — classe/assunto (`assuntosCNJ`), ramo do direito.
 9. **O valor** — faixas + mediana/percentis (quando houver); concentração no topo/base.
 10. **Os desfechos** — a partir de `julgamentos`/status; o que está em curso vs decidido.
-11. **Perfil das empresas** *(via MarvinCompanies)* — por **setor (CNAE)**, **porte**, **natureza jurídica**, **situação cadastral**, **idade** — cada um com N e %.
-12. **As maiores empresas** — nomeadas (razão social), com CNPJ, porte, capital, CNAE.
+11. **Perfil das empresas** *(via MarvinCompanies — SEMPRE)* — traga todas estas dimensões, cada uma com N e % das empresas enriquecidas: **Cidades**, **UFs** (sede), **CNAEs (setor)**, **Faixa de Faturamento**, **Faixa de Funcionários**, **Idade** (ano de fundação), além de **porte**, **natureza jurídica** e **situação cadastral**. Vêm prontas em `empresasPerfil` (`cidades`, `ufs`, `setores`, `faturamento`, `funcionarios`, `idade`, `porte`, `natureza`, `situacao`).
+12. **As maiores empresas** — nomeadas (razão social), com CNPJ, **cidade/UF**, **setor (CNAE)**, **faixa de faturamento e de funcionários**, **idade/capital** e situação.
 13. *(se qualitativo)* **Dimensões classificadas** — motivo/vulnerabilidade/etc. da `classificationSpec`.
 14. **Leitura estratégica** — o que os dados apontam (sem extrapolar além deles).
 15. **Ficha técnica** — base, método, confiança, fontes de contexto, observação do ano parcial.

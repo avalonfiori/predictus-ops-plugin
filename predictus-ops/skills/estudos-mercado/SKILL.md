@@ -30,10 +30,16 @@ a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Da
    dado. Proibido atribuir causa não medida ("reflexo de", "por causa de", "provavelmente"), inventar
    contexto de mercado/regulação, ou citar número fora do dataset. Contexto externo só se **buscado
    com `serpapi_search`/Wide Search e citado**; sem fonte, omita.
-4. **Empresas — escolha o polo certo.** Litígio de consumo → analise os **réus (polo PASSIVO)**.
-   Recuperação judicial/execução → a empresa relevante é a **devedora (polo ATIVO)**. Enriqueça por
-   CNPJ via MarvinCompanies (`marvindata_get_company_by_cnpj`): razão social, CNAE (setor), porte,
-   natureza jurídica, capital, situação cadastral, ano de fundação — e agregue essas distribuições.
+4. **Empresas — SEMPRE enriquecer com MarvinCompanies para dar contexto.** Todo estudo que tenha
+   empresas identificáveis por CNPJ deve enriquecê-las (`marvindata_get_company_by_cnpj`) e trazer,
+   como dimensões do relatório, **sempre**: **Cidades**, **UFs** (da sede da empresa), **CNAEs**
+   (setor), **Faixa de Faturamento**, **Faixa de Funcionários**, **Idade da empresa** (ano de
+   fundação) — além de porte, natureza jurídica, capital social e situação cadastral. O playbook
+   `estudo_mercado` já devolve essas distribuições em `empresasPerfil` (setores, cidades, ufs,
+   faturamento, funcionarios, idade, porte, natureza, situacao) e a lista de empresas em `empresas`.
+   **Escolha o polo certo:** consumo/dano → réus (**PASSIVO**); recuperação/execução → devedora
+   (**ATIVO**), via input `poloEmpresas`. Apresente cada distribuição com N e % das empresas
+   enriquecidas, e sinalize que é o perfil das maiores partes (amostra), não do universo inteiro.
 5. **Branding:** fonte = **Predictus — Big Data** (maior base de processos judiciais do Brasil, 630M+),
    **nunca** "data lake". Logo Predictus (`assets/logo.png`) embutida como data URI no relatório.
 6. **Revisão obrigatória antes de publicar.** SEMPRE rode a skill **`estudo-revisao`** sobre o
