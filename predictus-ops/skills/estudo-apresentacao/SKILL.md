@@ -7,9 +7,13 @@ description: Use para renderizar a APRESENTAÇÃO (slides) de um Estudo de Merca
 
 Renderiza a **apresentação em slides** do estudo como **Artifact HTML branded**. Mesma narrativa
 do relatório, formato de deck. Usa o **mesmo design system Predictus** descrito na skill
-`estudo-relatorio` (verde `#12d68a`, base editorial, rodapé "Predictus — Big Data Jurídico",
-âmbar `#d98a2b` como acento secundário). Gráficos via **`dataviz`**. Antes de escrever o Artifact,
-carregue **`artifact-design`**.
+`estudo-relatorio` (logo de `assets/logo.svg`, verde `#12d68a`, base editorial, rodapé "Predictus —
+Big Data Jurídico", âmbar `#d98a2b`). Gráficos via **`dataviz`**; carregue **`artifact-design`** antes.
+
+**Branding:** a fonte é a **Predictus — Big Data** (maior base de processos judiciais do Brasil,
+630M+ ações), **nunca** "data lake". Logo Predictus no slide de capa. Inclua um slide de **quem são
+as empresas rés** (razão social + concentração, do MarvinCompanies) quando o dataset trouxer
+`empresasRes`.
 
 ## Formato
 

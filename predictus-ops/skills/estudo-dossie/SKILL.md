@@ -8,8 +8,11 @@ description: Use para renderizar o DOSSIÊ de casos de um Estudo de Mercado Pred
 Renderiza o **dossiê** (material complementar ao relatório) como **Artifact HTML branded**, a partir
 das linhas classificadas do `EstudoDataset` (campo `dossie`, produzido pelo playbook `estudo_mercado`
 quando o estudo é qualitativo com `criticidade`). Usa o **mesmo design system Predictus** da skill
-`estudo-relatorio` (verde `#12d68a`, base editorial, rodapé "Predictus — Big Data Jurídico"). Antes
-de escrever o Artifact, carregue **`artifact-design`**.
+`estudo-relatorio` (logo de `assets/logo.svg`, verde `#12d68a`, base editorial, rodapé "Predictus —
+Big Data Jurídico"). Antes de escrever o Artifact, carregue **`artifact-design`**.
+
+**Branding:** fonte = **Predictus — Big Data** (maior base de processos judiciais do Brasil), nunca
+"data lake". Logo na capa.
 
 ## Estrutura (espelha o dossiê de referência)
 

@@ -3,12 +3,21 @@ name: estudos-mercado
 description: Use ao pedir "estudo de mercado", "estudo judicial", panorama/litigância de um setor ou tema nos tribunais (ex.: casas de apostas, planos de saúde, bancos). Conduz o escopo tipo deep-research sobre o data lake Predictus (índice lawsuits), decide quantitativo (na hora) vs qualitativo (playbook), e gera Relatório/Apresentação/Dossiê como Artifact.
 ---
 
-# Estudos de Mercado Predictus — data lake judicial
+# Estudos de Mercado Predictus — Big Data Jurídico
 
-Transforma um **recorte de processos judiciais** (índice `lawsuits`, 773M+ processos, via tools
-`predictuslake_*`) em um **estudo de mercado** com foco jurídico — como o estudo das "Bets".
-Você é o agente; conduza como um **deep research**: escope com o usuário ANTES de gastar, valide o
-tamanho, e só então produza.
+Transforma um **recorte de processos judiciais** em um **estudo de mercado** com foco jurídico — no
+padrão do estudo de referência "A aposta que virou processo" (Bets). Você é o agente; conduza como
+um **deep research**: escope com o usuário ANTES de gastar, valide o tamanho, e só então produza.
+
+**Branding (use com o usuário e no relatório):** a fonte é a **Predictus — Big Data e inteligência
+em dados judiciais**, a **maior base de processos judiciais do Brasil** (mais de **630 milhões de
+ações**, atualização diária). As tools se chamam `predictuslake_*` internamente, mas **NUNCA** chame
+a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Data".
+
+**A régua é profundidade.** O estudo bom é jornalismo de dados: interpreta os números, traz
+**contexto de fora dos autos** (mercado, regulação, dados setoriais — use `serpapi_search`/Wide
+Search e cite fontes), analisa **quem são as empresas rés** (via MarvinCompanies) e fecha com leitura
+estratégica. Relatório raso (gráfico + uma frase) não serve.
 
 ## Fluxo (siga nesta ordem)
 
@@ -29,9 +38,14 @@ tamanho, e só então produza.
      com a skill `estudo-relatorio` e/ou `estudo-apresentacao` (Artifact branded; o usuário exporta
      PDF). Cabe na conversa, custo ~zero de IA.
    - **Qualitativo / dossiê** → `run_playbook` `estudo_mercado` (assíncrono: baixa o recorte,
-     classifica com IA, gera o dataset). Avise: "isso classifica ~N processos com IA, roda em
-     segundo plano". Acompanhe com `get_execution_status` (~10s). Ao concluir, renderize
-     `estudo-relatorio` + `estudo-apresentacao` + `estudo-dossie` a partir do dataset entregue.
+     classifica com IA, **enriquece as empresas rés por CNPJ via MarvinCompanies**, gera o dataset).
+     Avise: "isso classifica ~N processos com IA, roda em segundo plano". Acompanhe com
+     `get_execution_status` (~10s). Ao concluir, renderize `estudo-relatorio` + `estudo-apresentacao`
+     + `estudo-dossie` a partir do dataset entregue.
+   - **Antes de renderizar, dê densidade:** levante **contexto de fora dos autos** que enquadra o
+     tema (tamanho de mercado, marco regulatório, dados setoriais) com `serpapi_search`/Wide Search e
+     **cite as fontes** — é o que separa um relatório Predictus de uma planilha. E use o bloco
+     `empresasRes` (razão social + porte, do MarvinCompanies) para a análise de **quem são as rés**.
 5. **Concluir a issue:** comentário com os links (dataset/planilha/artifacts) + `Done`.
 
 ## Montando o recorte (query ES)
