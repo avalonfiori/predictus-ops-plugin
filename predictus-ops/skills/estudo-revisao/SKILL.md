@@ -14,6 +14,12 @@ item falhar: **conserte, e rode a revisão de novo.** Só publique com todos os 
 - [ ] **Nenhum percentual passa de 100%.** Se aparecer, a base está errada.
 - [ ] **Toda % tem base nomeada** ("% do total de N processos", "% das ações com valor informado",
       "% das N empresas enriquecidas"). Nunca uma % solta.
+- [ ] **A base da % é SIGNIFICATIVA para o leitor** — não uma base arbitrária. Erro comum a barrar:
+      numa **série temporal** (por ano/mês), NÃO mostrar "% da soma de todos os anos" (fatia do total
+      plurianual não significa nada). Numa série anual, use **valor absoluto + variação ano a ano**;
+      numa série mensal de um ano, o % pode ser "% do ano". Nunca compare período parcial com período
+      cheio como se fossem equivalentes (ex.: variação de 2026 parcial vs. 2025 inteiro) — marque
+      "parcial".
 - [ ] **Dimensão multivalorada usa processos distintos** (`reverse_nested`) — assuntos, partes,
       julgamentos: um processo tem vários. Nunca % de nós/ocorrências sobre o total de processos.
 - [ ] **Dimensão NÃO-EXCLUSIVA é rotulada como tal.** Se os itens se sobrepõem (um processo conta em
