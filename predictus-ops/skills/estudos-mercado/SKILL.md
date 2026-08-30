@@ -39,7 +39,9 @@ a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Da
    faturamento, funcionarios, idade, porte, natureza, situacao) e a lista de empresas em `empresas`.
    **Escolha o polo certo:** consumo/dano → réus (**PASSIVO**); recuperação/execução → devedora
    (**ATIVO**), via input `poloEmpresas`. Apresente cada distribuição com N e % das empresas
-   enriquecidas, e sinalize que é o perfil das maiores partes (amostra), não do universo inteiro.
+   enriquecidas. **É o polo INTEIRO, não uma amostra:** o playbook varre todas as empresas do polo
+   (composite paginado) e enriquece todas em lote — não existe teto de enriquecimento. A única perda
+   é quem não tem cadastro (tipicamente pessoa física sem CNPJ); declare a cobertura N/M real.
 5. **Branding:** fonte = **Predictus — Big Data** (maior base de processos judiciais do Brasil, 770M+),
    **nunca** "data lake". Logo Predictus (`assets/logo.png`) embutida como data URI no relatório.
 6. **Revisão obrigatória antes de publicar.** SEMPRE rode a skill **`estudo-revisao`** sobre o
@@ -93,10 +95,16 @@ a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Da
      com a skill `estudo-relatorio` e/ou `estudo-apresentacao` (Artifact branded; o usuário exporta
      PDF). Cabe na conversa, custo ~zero de IA.
    - **Qualitativo / dossiê** → `run_playbook` `estudo_mercado` (assíncrono: baixa o recorte,
-     classifica com IA, **enriquece em lote (batch de CNPJ) as empresas do polo escolhido via MarvinCompanies — cobertura ~100%**, gera o dataset).
-     Avise: "isso classifica ~N processos com IA, roda em segundo plano". Acompanhe com
-     `get_execution_status` (~10s). Ao concluir, renderize `estudo-relatorio` + `estudo-apresentacao`
-     a partir do dataset entregue — e `estudo-dossie` **só se o usuário pediu dossiê**.
+     classifica com IA, **enriquece TODAS as empresas do polo escolhido via MarvinCompanies (batch de
+     CNPJ, em lotes de 10.000 — sem teto)**, gera o dataset).
+     Avise: "isso classifica ~N processos com IA, roda em segundo plano" (ordem de grandeza:
+     ~3-4 min para 2.000 processos). **Espere no mesmo turno** com
+     `get_execution_status({ executionId, waitSeconds: 25 })`, repetindo enquanto vier
+     `aindaRodando: true` — **o entregável é você quem monta**, então encerrar o turno
+     "prometendo voltar" deixa o estudo órfão (o servidor não avisa a conversa quando termina). Ao
+     concluir, renderize `estudo-relatorio` + `estudo-apresentacao` a partir do dataset entregue — e
+     `estudo-dossie` **só se o usuário pediu dossiê**. Se precisar mesmo interromper, diga
+     explicitamente que parou e que o dataset ficará na issue do Jira.
    - **Antes de renderizar, dê densidade:** levante **contexto de fora dos autos** que enquadra o
      tema (tamanho de mercado, marco regulatório, dados setoriais) com `serpapi_search`/Wide Search e
      **cite as fontes** — é o que separa um relatório Predictus de uma planilha. E use o bloco
@@ -162,7 +170,8 @@ define as dimensões no escopo (passo 1) conforme a finalidade do estudo e as pa
 fatores de criticidade com pesos). Roda no `run_playbook` `estudo_mercado`, nunca nas tools
 síncronas. O enriquecimento das empresas (CNPJ → cadastro) roda **em lote (batch de CNPJ)** sobre
 `partes.cnpjRaiz` do **polo escolhido** (`poloEmpresas`: ATIVO na recuperação/execução, PASSIVO no
-litígio de consumo) — cobre ~todo o polo (cobertura em `empresasPerfil.cobertura`).
+litígio de consumo) — **cobre o polo inteiro, sem top-N** (a cobertura real fica em
+`empresasPerfil.cobertura`; o que falta é parte sem cadastro, não corte do playbook).
 
 ## Apresentação
 

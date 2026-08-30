@@ -31,10 +31,15 @@ legível dessas mudanças — agrupe por data de publicação, não por número 
   ou agregação sem período, e a skill pergunta o período antes de consultar quando você não o
   definiu. Sem janela, a consulta varre a base inteira.
 - **Base judicial: 630M+ → 770M+ ações** no texto dos estudos (medido: 773.392.159).
-- **Enriquecimento cadastral das empresas em lote**, cobrindo ~100% do polo escolhido (antes ~25%
-  em listas grandes, por limite de requisições).
+- **Enriquecimento cadastral sem teto**: o perfil passa a cobrir **todas** as empresas do polo, não
+  as 400 maiores. Em um recorte de 30.793 devedoras, o teto antigo dava um "perfil das empresas"
+  construído sobre 1,3% do universo — e enviesado para as maiores.
 - Recorte por tema passa a preferir o **assunto CNJ** à classe processual, que é fragmentada por
   tribunal.
+- **O Claude espera e entrega na mesma conversa.** Estudo com leitura qualitativa roda em segundo
+  plano, mas quem monta o relatório é o Claude da sua sessão — agora ele aguarda a execução
+  terminar em vez de encerrar a conversa prometendo voltar (não existia aviso automático de volta).
+  A classificação também ficou ~3x mais rápida: cerca de 3 a 4 minutos para 2.000 processos.
 - **Dossiê de casos virou opcional** — o agente pergunta no escopo em vez de gerar por padrão. O foco
   do estudo é quantitativo + qualitativo; casos concretos aparecem na seção de casos notórios do
   relatório, com ou sem dossiê.

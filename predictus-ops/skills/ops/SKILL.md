@@ -28,8 +28,14 @@ protegidas por policy-guard no servidor (fail-closed).
 3. **Execute direto vs delegue:**
    - Tarefa interativa que cabe na conversa → execute você mesmo com as tools.
    - Tarefa longa, recorrente ou que precisa sobreviver a desconexão →
-     `run_playbook` (veja `list_playbooks`) e acompanhe com `get_execution_status`
-     (poll a cada ~10s; pare em `done`/`failed`; sempre inclua o link Jira na resposta).
+     `run_playbook` (veja `list_playbooks`) e acompanhe com
+     `get_execution_status({ executionId, waitSeconds: 25 })` — essa chamada **espera** a execução
+     terminar em vez de responder na hora. Repita enquanto vier `aindaRodando: true`, até
+     `done`/`failed`; sempre inclua o link Jira na resposta.
+   - **NÃO encerre o turno prometendo voltar depois.** Não existe notificação do servidor para a
+     conversa: se você devolver o turno, ninguém retoma e o usuário fica esperando um aviso que não
+     vem. Ou você espera com `waitSeconds` até concluir e entrega o resultado, ou diz com todas as
+     letras que parou de acompanhar e que o resultado ficará na issue do Jira.
    - **A issue de uma tarefa delegada é criada pelo worker, não no enfileiramento.**
      `run_playbook` e `marvincontacts_generate_leads` devolvem `jiraUrl: null` /
      nada — não é erro. Faça o primeiro poll (`get_execution_status` /
