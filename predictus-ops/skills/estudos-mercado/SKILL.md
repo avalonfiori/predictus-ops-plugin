@@ -46,6 +46,16 @@ a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Da
    artefato antes de entregar — ela barra inconsistências (percentual > 100%, base errada em
    dimensão multivalorada, número não rastreável, especulação, branding/tema). Achou erro: conserte
    e revise de novo. Só publique com a revisão limpa.
+7. **Linha do tempo, regional, rankings e tendências (sempre que couber):**
+   - **Série temporal** → traga a **trajetória anual com variação a/a** E a **comparação mês a mês
+     do ano atual contra o ano anterior** (mesmo período; ex.: jan–ago 2026 vs jan–ago 2025, com a
+     variação YTD e por mês). Nunca compare período parcial com ano cheio sem rotular.
+   - **Regional** → além de UF, agregue por **macrorregião** (o playbook devolve `porRegiao`) e
+     comente a concentração/sobre-representação.
+   - **Rankings** → apresente as dimensões como rankings **ordenados, com posição (#)** e N + %;
+     destaque líderes e a cauda.
+   - **Tendências** → aponte o que **acelera vs. desacelera** com base nas variações (a/a, YTD, ou
+     entre períodos) — sempre a partir do dado, nunca projeção/palpite.
 
 ## Fluxo (siga nesta ordem)
 

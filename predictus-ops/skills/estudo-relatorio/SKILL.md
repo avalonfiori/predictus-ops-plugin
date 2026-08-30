@@ -96,8 +96,10 @@ análise ancorada**:
 3. **Abertura** — o achado mais forte, em prosa, sem especular.
 4. **Como este estudo foi feito** — recorte, método (agregação; classificação por LLM em modo estrito com **% de confiança**; enriquecimento cadastral MarvinCompanies), universo, `*` de ano parcial.
 5. **Contexto** *(só se buscado e com fonte)* — dados de fora dos autos, citados. Sem fonte, pule.
-6. **O volume** — série por ano + (quando houver) por mês; descreva a trajetória em números.
-7. **A geografia** — por UF, por tribunal, por comarca/órgão (N e %); concentração.
+6. **O volume** — série por ano com **variação a/a** (não "% da soma dos anos") + **mês a mês do ano
+   atual contra o anterior** (mesmo período, com variação YTD e por mês; período parcial rotulado).
+7. **A geografia** — por UF, por **macrorregião** (`porRegiao`), por tribunal e por comarca/órgão,
+   sempre como **ranking ordenado com posição (#)** e N + %; comente concentração e sobre-representação.
 8. **A matéria** — classe/assunto (`assuntosCNJ`), ramo do direito. `assuntosCNJ` é **hierárquico e
    não-exclusivo** (um processo tem vários níveis): use processos distintos (`reverse_nested`),
    rotule "**% dos processos em que aparece**" com nota "não somam 100%", **colapse os guarda-chuva
