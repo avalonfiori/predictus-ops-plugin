@@ -8,9 +8,14 @@ description: Use para renderizar o RELATÓRIO de um Estudo de Mercado Predictus 
 Renderiza o **relatório** como **Artifact HTML branded**. Carregue **`artifact-design`** antes de
 escrever o Artifact; gráficos via **`dataviz`**.
 
-> **Régua:** o estudo de referência `A aposta que virou processo` (Bets) tem **muitas páginas** de
-> narrativa densa. Um relatório curto/raso (gráfico + uma frase por seção) **está errado**. O produto
-> é uma **reportagem especial de dados** — profunda, longa, ancorada.
+> **Régua de profundidade (não negociável):** o produto é uma **reportagem especial de dados** — do
+> tamanho do estudo de referência `A aposta que virou processo` (Bets), que tem **muitas páginas**.
+> Escreva **prosa longa: no mínimo ~10.000 tokens de texto** (não de código) — cada dimensão com
+> **3–5 parágrafos** de análise ancorada, mais **perfis nomeados** das empresas (um parágrafo por
+> grande devedora/ré), abertura com lide, boxes de método e ressalvas, e fecho. Um relatório curto
+> (gráfico + uma frase por seção) **está errado** e será rejeitado. Densidade vem de: descrever os
+> números em detalhe, explicar o rito/os termos jurídicos (fato público, não especulação), perfilar
+> empresas uma a uma, e cruzar dimensões — **nunca** de inventar causa ou contexto sem fonte.
 
 ## 1. Design system Predictus (obrigatório — não improvisar outro)
 
@@ -18,32 +23,34 @@ escrever o Artifact; gráficos via **`dataviz`**.
 **data URI** `data:image/png;base64,…` — a CSP do Artifact bloqueia imagem por URL externa, então
 NUNCA use `<img src="https://…">`; leia o arquivo e inline em base64. Altura ~34–44px.
 
-**Tipografia (Google Fonts — único host de fonte permitido):**
+**Tipografia — as fontes REAIS da marca (mapeadas do site predictus.inf.br):**
 ```html
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..900&family=Source+Serif+4:opsz,wght@8..60,400..600&family=Archivo:wght@500..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..600&family=Inter:wght@400;500;600;700&display=swap">
 ```
-- **Display/títulos:** `Fraunces` (serifada editorial, alto contraste) — h1/h2/números-manchete.
-- **Corpo:** `Source Serif 4` (leitura de reportagem) — texto corrido, ~66ch.
-- **Rótulos/eyebrows/tabelas/dados:** `Archivo` (grotesca) com `font-variant-numeric: tabular-nums`.
-- Sempre com fallback real (`Fraunces, Georgia, serif` etc.). `text-wrap: balance` nos títulos.
+- **Display/títulos + corpo:** `EB Garamond` (serifada, é a fonte de títulos da Predictus) — h1/h2 e
+  o texto corrido de leitura (~66–68ch).
+- **Rótulos/eyebrows/tabelas/dados/KPIs:** `Inter` (a fonte de UI da Predictus) com
+  `font-variant-numeric: tabular-nums`.
+- Fallbacks reais (`"EB Garamond",Georgia,serif` / `Inter,system-ui,sans-serif`). `text-wrap: balance` nos títulos.
 
-**Paleta — tokens theme-aware (não é o default creme+serif+accent; é broadsheet de dados).**
-Defina TODAS as cores como tokens no `:root` (claro), redefina no dark. Nunca declare cor só dentro
-de media/[data-theme].
+**Paleta — as cores REAIS da Predictus (mapeadas do site). Documento é LIGHT fixo** (relatório
+impresso — NÃO seguir o dark do viewer). Defina todas as cores no `:root`, adicione
+`color-scheme: light`, e **não** crie blocos `@media (prefers-color-scheme: dark)` nem `[data-theme]`.
 ```css
 :root{
-  --paper:#f5f6f4; --ink:#16191c; --muted:#5a6167; --hair:#e2e4e0; --card:#ffffff;
-  --accent:#0f9d63;        /* verde Predictus legível p/ texto/régua */
-  --brand:#12d68a;         /* verde vivo p/ logo, barras, destaque */
-  --amber:#b4601a;         /* 2ª série de dados, apenas */
+  color-scheme: light;
+  --paper:#F4F3EE;   /* off-white quente (fundo) */
+  --surface:#ECF6F1; /* verde pálido (trilhos/realces suaves) */
+  --card:#FFFFFF;
+  --ink:#0E1612;     /* verde quase-preto (texto) */
+  --deep:#21332C; --green:#2B5F4B;      /* verdes escuros (títulos) */
+  --brand:#45A874; --brand-d:#37865D;   /* verde Predictus (régua, barras, acento) */
+  --gold:#B49F74; --sand:#DCD2BD;       /* dourado/areia (2º acento) */
+  --muted:#6f7a73; --hair:#e0ddd2;
 }
-:root:not([data-theme="light"]) @media (prefers-color-scheme: dark){ /* use o padrão do artifact-design */ }
-:root[data-theme="dark"], :root:not([data-theme="light"]) { }
-/* dark: --paper:#111417; --ink:#eef0ee; --muted:#9aa1a3; --hair:#262b2e; --card:#171b1e;
-        --accent:#2ee39a; --brand:#2ee39a; --amber:#d98a2b; */
 ```
-`body` pinta `background:var(--paper)` explícito. Régua de seção em `--accent`. Rodapé em toda a
-extensão: **"Predictus — Big Data Jurídico" · predictus.inf.br**.
+`body` pinta `background:var(--paper)` explícito. Régua de seção em `--brand`. 2ª série de dados/
+citações em `--gold`. Rodapé em toda página: **"Predictus — Big Data Jurídico" · predictus.inf.br**.
 
 **Layout.** Coluna única de leitura (~66ch) para a prosa; blocos de dado full-width; masthead com
 logo + eyebrow. Ritmo vertical generoso. Tabelas/gráficos largos rolam em container próprio
