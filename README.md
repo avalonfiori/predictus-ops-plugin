@@ -12,7 +12,7 @@
 validado, dedupe contra o HubSpot e agendamento recorrente — dentro do Cowork, do Claude
 Desktop ou do Claude Code.
 
-<sub>Ferramenta interna · mantida pela Predictus · publicado em 2026-08-30 (`cc3f578`)</sub>
+<sub>Ferramenta interna · mantida pela Predictus · publicado em 2026-08-30 (`2a5b17a`)</sub>
 
 </div>
 
