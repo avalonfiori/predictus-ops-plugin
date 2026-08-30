@@ -22,6 +22,8 @@ legível dessas mudanças — agrupe por data de publicação, não por número 
   ordenado com posição.
 - **Skill `estudo-revisao`**: revisão obrigatória do artefato antes de publicar (barra percentual
   acima de 100%, base errada em dimensão multivalorada, número não rastreável, especulação).
+- **Casos notórios em todo estudo**: o relatório passa a ter seção fixa nomeando os casos que o dado
+  destaca (maiores valores, empresas de maior porte, repercussão pública com fonte citada).
 
 ### Alterado
 
@@ -33,6 +35,9 @@ legível dessas mudanças — agrupe por data de publicação, não por número 
   em listas grandes, por limite de requisições).
 - Recorte por tema passa a preferir o **assunto CNJ** à classe processual, que é fragmentada por
   tribunal.
+- **Dossiê de casos virou opcional** — o agente pergunta no escopo em vez de gerar por padrão. O foco
+  do estudo é quantitativo + qualitativo; casos concretos aparecem na seção de casos notórios do
+  relatório, com ou sem dossiê.
 
 ### Corrigido
 

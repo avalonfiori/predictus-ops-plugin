@@ -56,6 +56,13 @@ a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Da
      destaque líderes e a cauda.
    - **Tendências** → aponte o que **acelera vs. desacelera** com base nas variações (a/a, YTD, ou
      entre períodos) — sempre a partir do dado, nunca projeção/palpite.
+8. **Casos notórios — sempre; dossiê — só se o usuário pedir.** O estudo é **quantitativo +
+   qualitativo**, e todo estudo nomeia os **casos notórios** do recorte (maiores valores de causa,
+   empresas de maior porte, os de repercussão pública) com razão social, NPU e o número que os torna
+   notórios — é a seção "Casos notórios" do relatório. Notoriedade externa (\"caso emblemático\")
+   exige busca e **fonte citada**; sem fonte, fique no que está nos autos. O **dossiê** (dezenas de
+   casos detalhados por criticidade) é **opcional e caro** — pergunte no escopo e só gere se o
+   usuário quiser (`dossieTopN: 0` desliga). Nunca assuma dossiê por padrão.
 
 ## Fluxo (siga nesta ordem)
 
@@ -70,6 +77,10 @@ a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Da
      (precisa de IA, roda em segundo plano)? Se qualitativa, **defina COM o usuário quais dimensões
      classificar** — isso muda por estudo (bets → motivo/vício/vulnerabilidade; planos de saúde →
      negativa de cobertura/urgência; trabalhista → vínculo/verbas). Não assuma um conjunto fixo.
+   - **Dossiê de casos?** Pergunte — é **opcional** e o default é **não** (`dossieTopN: 0`). O
+     relatório já traz os **casos notórios** sem ele; o dossiê é o aprofundamento caso a caso, com
+     fatores de criticidade (só faz sentido com `classificationSpec.criticidade` definida). Se o
+     usuário quiser, combine quantos casos (o playbook aceita até 200).
 2. **Contar antes de tudo:** monte a query com os valores do `dicionario-lawsuits.md` e rode
    `predictuslake_count` **uma vez**. **Mostre o total ao usuário** e confirme que o recorte faz
    sentido (nem 50, nem 2 milhões). Ajuste os filtros com ele. Se der 0, o valor do filtro está
@@ -85,7 +96,7 @@ a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Da
      classifica com IA, **enriquece em lote (batch de CNPJ) as empresas do polo escolhido via MarvinCompanies — cobertura ~100%**, gera o dataset).
      Avise: "isso classifica ~N processos com IA, roda em segundo plano". Acompanhe com
      `get_execution_status` (~10s). Ao concluir, renderize `estudo-relatorio` + `estudo-apresentacao`
-     + `estudo-dossie` a partir do dataset entregue.
+     a partir do dataset entregue — e `estudo-dossie` **só se o usuário pediu dossiê**.
    - **Antes de renderizar, dê densidade:** levante **contexto de fora dos autos** que enquadra o
      tema (tamanho de mercado, marco regulatório, dados setoriais) com `serpapi_search`/Wide Search e
      **cite as fontes** — é o que separa um relatório Predictus de uma planilha. E use o bloco

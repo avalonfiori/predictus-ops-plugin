@@ -113,9 +113,19 @@ análise ancorada**:
     - **Base dos %.** Todo % do perfil é sobre `enriquecidas` (a base cadastral), **nunca** sobre o total de processos — são universos diferentes; nomeie qual você usa.
     - **Descreva o que a distribuição mostra, não o que você supõe.** Deixe os números definirem o retrato (porte, idade, setor): se a maioria fatura pouco e tem poucos funcionários, a devedora típica é **pequena/média** — diga isso, ainda que existam gigantes no topo. Não presuma "madura" nem "grande" sem a distribuição mandar.
 12. **As maiores empresas** — nomeadas (razão social), com CNPJ, **cidade/UF**, **setor (CNAE)**, **faixa de faturamento e de funcionários**, **idade/capital** e situação. **Deixe explícito que são as maiores _por número de processos/ações_ (contadas por raiz de CNPJ)** — grandes grupos que levam várias sociedades ao juízo. Elas são a **exceção no topo**, não a empresa típica do perfil (seção 11); diga isso para o leitor não confundir o retrato dos maiores com o do conjunto.
-13. *(se qualitativo)* **Dimensões classificadas** — motivo/vulnerabilidade/etc. da `classificationSpec`.
-14. **Leitura estratégica** — o que os dados apontam (sem extrapolar além deles).
-15. **Ficha técnica** — base, método, confiança, fontes de contexto, observação do ano parcial.
+13. **Casos notórios** *(SEMPRE — não depende do dossiê)* — o estudo não pode terminar sem **nomes e
+    processos concretos**. Escolha os casos que o próprio dado destaca: **maiores valores de causa**,
+    **empresas de maior porte/faturamento** do recorte e, quando houver, os de **repercussão pública**.
+    Cada caso: razão social, NPU, valor, UF/tribunal, ano e a frase de uma linha que explica por que
+    ele está aqui (o número que o torna notório).
+    - **Notoriedade externa exige fonte.** Se for chamar um caso de conhecido/emblemático, busque com
+      `serpapi_search`/Wide Search e **cite o link**. Sem fonte, apresente só o que está nos autos e
+      chame-o pelo que ele é ("a maior causa do recorte"), nunca de "caso famoso" por suposição.
+    - Sem dossiê, esta seção é o que dá rosto ao estudo; com dossiê, ela é a vitrine e o dossiê é o
+      aprofundamento.
+14. *(se qualitativo)* **Dimensões classificadas** — motivo/vulnerabilidade/etc. da `classificationSpec`.
+15. **Leitura estratégica** — o que os dados apontam (sem extrapolar além deles).
+16. **Ficha técnica** — base, método, confiança, fontes de contexto, observação do ano parcial.
 
 ## 6. Dados de entrada
 
