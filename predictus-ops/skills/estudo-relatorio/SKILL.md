@@ -60,7 +60,7 @@ significar algo — em geral use **eyebrows curtos**, não números.
 ## 2. Marca e nomenclatura
 
 - Fonte = **Predictus — Big Data e inteligência em dados judiciais**, "a **maior base de processos
-  judiciais do Brasil**, com mais de **630 milhões de ações** mapeadas e atualização diária".
+  judiciais do Brasil**, com mais de **770 milhões de ações** mapeadas e atualização diária".
 - **NUNCA** escreva "data lake" no documento.
 
 ## 3. Voz editorial — BBC/NYT, mas SEM INFERIR OU ESPECULAR
@@ -91,7 +91,7 @@ Tabelas têm coluna de N e coluna de %. Barras mostram o N e o % no rótulo.
 Inclua todas as seções que o dataset suportar; cada uma com figura/tabela **+ 2–4 parágrafos de
 análise ancorada**:
 
-1. **Masthead** — logo + eyebrow ("Estudo exclusivo · Big Data Jurídico") + **título** + linha-fina + assinatura da base (630M+).
+1. **Masthead** — logo + eyebrow ("Estudo exclusivo · Big Data Jurídico") + **título** + linha-fina + assinatura da base (770M+).
 2. **Em síntese** — parágrafo denso com 5–7 achados em números (N e %).
 3. **Abertura** — o achado mais forte, em prosa, sem especular.
 4. **Como este estudo foi feito** — recorte, método (agregação; classificação por LLM em modo estrito com **% de confiança**; **enriquecimento cadastral em lote (batch de CNPJ) de todo o polo** — cite a cobertura N/M em %), universo, `*` de ano parcial.

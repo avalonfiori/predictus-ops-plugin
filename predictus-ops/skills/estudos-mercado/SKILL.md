@@ -10,7 +10,7 @@ padrão do estudo de referência "A aposta que virou processo" (Bets). Você é 
 um **deep research**: escope com o usuário ANTES de gastar, valide o tamanho, e só então produza.
 
 **Branding (use com o usuário e no relatório):** a fonte é a **Predictus — Big Data e inteligência
-em dados judiciais**, a **maior base de processos judiciais do Brasil** (mais de **630 milhões de
+em dados judiciais**, a **maior base de processos judiciais do Brasil** (mais de **770 milhões de
 ações**, atualização diária). As tools se chamam `predictuslake_*` internamente, mas **NUNCA** chame
 a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Data".
 
@@ -40,7 +40,7 @@ a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Da
    **Escolha o polo certo:** consumo/dano → réus (**PASSIVO**); recuperação/execução → devedora
    (**ATIVO**), via input `poloEmpresas`. Apresente cada distribuição com N e % das empresas
    enriquecidas, e sinalize que é o perfil das maiores partes (amostra), não do universo inteiro.
-5. **Branding:** fonte = **Predictus — Big Data** (maior base de processos judiciais do Brasil, 630M+),
+5. **Branding:** fonte = **Predictus — Big Data** (maior base de processos judiciais do Brasil, 770M+),
    **nunca** "data lake". Logo Predictus (`assets/logo.png`) embutida como data URI no relatório.
 6. **Revisão obrigatória antes de publicar.** SEMPRE rode a skill **`estudo-revisao`** sobre o
    artefato antes de entregar — ela barra inconsistências (percentual > 100%, base errada em

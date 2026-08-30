@@ -12,7 +12,7 @@ fontes Google `Fraunces`/`Source Serif 4`/`Archivo`; tokens de cor theme-aware; 
 Big Data Jurídico". Gráficos via **`dataviz`**; carregue **`artifact-design`** antes.
 
 **Regras (iguais ao relatório):** fonte = **Predictus — Big Data** (maior base de processos
-judiciais do Brasil, 630M+), **nunca** "data lake"; **todo número com N absoluto E %**; **NUNCA
+judiciais do Brasil, 770M+), **nunca** "data lake"; **todo número com N absoluto E %**; **NUNCA
 inferir/especular** (voz BBC/NYT ancorada no dado). Logo no slide de capa. Inclua um slide de **quem
 são as empresas** (razão social + setor + concentração, do MarvinCompanies) quando houver.
 
