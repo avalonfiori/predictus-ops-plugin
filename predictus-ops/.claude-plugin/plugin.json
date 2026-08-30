@@ -1,7 +1,8 @@
 {
   "name": "predictus-ops",
   "displayName": "Predictus Ops & Sales",
-  "description": "Uso interno da Predictus (Ops/Sales). Pesquisa web avançada: busca semântica, descoberta de empresas e pessoas por critério em linguagem natural e pesquisa profunda multi-hop com citações. Prospecção e enriquecimento de leads B2B com e-mail validado (MarvinContacts, CompaniesHub, Marvin-Data). Consulta ao HubSpot e dedupe por e-mail antes de tratar lead como novo — somente leitura, sem escrita. Entrega em Google Sheets/Docs/Drive, rascunhos no Gmail e consulta aos leads do WhatsApp. Tarefas longas rodam em background e cada execução vira issue no Jira, sob guardrails aplicados no servidor.",
-  "version": "0.1.0",
-  "author": { "name": "avalonfiori" }
+  "description": "Uso interno da Predictus (Ops/Sales). Pesquisa web avançada: busca semântica, descoberta de empresas e pessoas por critério em linguagem natural e pesquisa profunda multi-hop com citações. Prospecção e enriquecimento de leads B2B com e-mail validado (MarvinContacts, CompaniesHub, Marvin-Data). Consulta ao HubSpot e dedupe por e-mail antes de tratar lead como novo — somente leitura, sem escrita. Estudos de mercado sobre a base judicial Predictus (770M+ processos). Entrega em Google Sheets/Docs/Drive, rascunhos no Gmail e consulta aos leads do WhatsApp. Tarefas longas rodam em background e cada execução vira issue no Jira, sob guardrails aplicados no servidor.",
+  "author": { "name": "avalonfiori" },
+  "homepage": "https://github.com/PredictusOps/predictus-ops-plugin",
+  "repository": "https://github.com/PredictusOps/predictus-ops-plugin"
 }

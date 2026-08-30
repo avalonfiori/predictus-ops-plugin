@@ -12,7 +12,7 @@
 validado, dedupe contra o HubSpot e agendamento recorrente — dentro do Cowork, do Claude
 Desktop ou do Claude Code.
 
-<sub>Ferramenta interna · mantida pela Predictus · v0.1.0</sub>
+<sub>Ferramenta interna · mantida pela Predictus · publicado em 2026-08-30 (`1c4a4ce`)</sub>
 
 </div>
 
@@ -60,6 +60,11 @@ não há URL, chave ou token para configurar.
 | `ping` | Verificação ponta-a-ponta da plataforma (cria issue, lê HubSpot, conclui) |
 | `setup` | Guia de conexão e diagnóstico de problemas de login |
 | `agendamentos` | Listas agora, uma vez ou recorrentes — com dedupe, entrega por e-mail e acompanhamento no Jira |
+| `estudos-mercado` | Estudo de mercado sobre a base judicial Predictus (770M+ processos): escopo, recorte e produção |
+| `estudo-relatorio` · `estudo-apresentacao` · `estudo-dossie` | Renderizam o estudo (relatório, slides, dossiê de casos) com a identidade visual da Predictus |
+| `estudo-revisao` | Revisão do estudo antes de publicar — barra número inconsistente e afirmação sem dado |
+
+Mudanças de cada publicação: [CHANGELOG](predictus-ops/CHANGELOG.md).
 
 ### Aplicações conectadas
 
