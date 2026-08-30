@@ -94,7 +94,7 @@ análise ancorada**:
 1. **Masthead** — logo + eyebrow ("Estudo exclusivo · Big Data Jurídico") + **título** + linha-fina + assinatura da base (630M+).
 2. **Em síntese** — parágrafo denso com 5–7 achados em números (N e %).
 3. **Abertura** — o achado mais forte, em prosa, sem especular.
-4. **Como este estudo foi feito** — recorte, método (agregação; classificação por LLM em modo estrito com **% de confiança**; enriquecimento cadastral MarvinCompanies), universo, `*` de ano parcial.
+4. **Como este estudo foi feito** — recorte, método (agregação; classificação por LLM em modo estrito com **% de confiança**; **enriquecimento cadastral em lote (batch de CNPJ) de todo o polo** — cite a cobertura N/M em %), universo, `*` de ano parcial.
 5. **Contexto** *(só se buscado e com fonte)* — dados de fora dos autos, citados. Sem fonte, pule.
 6. **O volume** — série por ano com **variação a/a** (não "% da soma dos anos") + **mês a mês do ano
    atual contra o anterior** (mesmo período, com variação YTD e por mês; período parcial rotulado).
@@ -109,7 +109,10 @@ análise ancorada**:
 9. **O valor** — faixas + mediana/percentis (quando houver); concentração no topo/base.
 10. **Os desfechos** — a partir de `julgamentos`/status; o que está em curso vs decidido.
 11. **Perfil das empresas** *(via MarvinCompanies — SEMPRE)* — traga todas estas dimensões, cada uma com N e % das empresas enriquecidas: **Cidades**, **UFs** (sede), **CNAEs (setor)**, **Faixa de Faturamento**, **Faixa de Funcionários**, **Idade** (ano de fundação), além de **porte**, **natureza jurídica** e **situação cadastral**. Vêm prontas em `empresasPerfil` (`cidades`, `ufs`, `setores`, `faturamento`, `funcionarios`, `idade`, `porte`, `natureza`, `situacao`).
-12. **As maiores empresas** — nomeadas (razão social), com CNPJ, **cidade/UF**, **setor (CNAE)**, **faixa de faturamento e de funcionários**, **idade/capital** e situação.
+    - **Cobertura primeiro, e é quase total.** O enriquecimento roda em **lote (batch de CNPJ)** sobre **todo o polo**, não sobre um top-N — `empresasPerfil` traz `universo` (empresas distintas no polo), `enriquecidas` (com cadastro) e `cobertura`. Abra a seção declarando isso em N e % (ex.: "1.834 das 1.835 devedoras, 99,9%"); é retrato do **universo**, não de uma amostra dos maiores. As poucas ausências são pessoas físicas sem CNPJ.
+    - **Base dos %.** Todo % do perfil é sobre `enriquecidas` (a base cadastral), **nunca** sobre o total de processos — são universos diferentes; nomeie qual você usa.
+    - **Descreva o que a distribuição mostra, não o que você supõe.** Deixe os números definirem o retrato (porte, idade, setor): se a maioria fatura pouco e tem poucos funcionários, a devedora típica é **pequena/média** — diga isso, ainda que existam gigantes no topo. Não presuma "madura" nem "grande" sem a distribuição mandar.
+12. **As maiores empresas** — nomeadas (razão social), com CNPJ, **cidade/UF**, **setor (CNAE)**, **faixa de faturamento e de funcionários**, **idade/capital** e situação. **Deixe explícito que são as maiores _por número de processos/ações_ (contadas por raiz de CNPJ)** — grandes grupos que levam várias sociedades ao juízo. Elas são a **exceção no topo**, não a empresa típica do perfil (seção 11); diga isso para o leitor não confundir o retrato dos maiores com o do conjunto.
 13. *(se qualitativo)* **Dimensões classificadas** — motivo/vulnerabilidade/etc. da `classificationSpec`.
 14. **Leitura estratégica** — o que os dados apontam (sem extrapolar além deles).
 15. **Ficha técnica** — base, método, confiança, fontes de contexto, observação do ano parcial.
@@ -118,6 +121,9 @@ análise ancorada**:
 
 - **Playbook:** o `EstudoDataset` JSON — agregações (com N), classificações, `empresas`/`empresasRes`
   enriquecidas (setor/porte/situação), distribuições. Consuma direto; calcule os % sobre os totais.
+  O bloco `empresasPerfil` já traz `universo`, `enriquecidas`, `cobertura` e as distribuições prontas
+  (`cidades`/`ufs`/`setores`/`faturamento`/`funcionarios`/`idade`/`porte`/`natureza`/`situacao`) — os %
+  do perfil são sobre `enriquecidas`.
 - **Sessão (quantitativo):** buckets de `predictuslake_aggregate`. Peça dimensões suficientes para as
   seções acima (volume, geografia, comarca, classe/assunto, valor, empresas) — não pare em 3 gráficos.
 

@@ -12,7 +12,7 @@ Pacote com **skills** + **connector MCP remoto**. Auth do connector: **OAuth no 
 1. Customize → Plugins → Add marketplace → `PredictusOps/predictus-ops-plugin`
 2. Install **predictus-ops**
 3. **Connect** no connector MCP → browser abre login Predictus → Autorizar
-4. Skills (`ops`, `ping`, `setup`) + tools ficam disponíveis
+4. Skills + tools ficam disponíveis (ver "Skills incluídas" abaixo)
 
 ### Claude Code
 ```
@@ -36,6 +36,23 @@ npx predictus users create -u voce
 ## Desenvolvimento / automação (PAT)
 O CLI ainda emite token pessoal (`pot_*`) via `predictus login` para scripts e admin API.  
 **Não** é o caminho principal do plugin no Cowork.
+
+## Skills incluídas
+
+| Skill | Para quê |
+|---|---|
+| `ops` | Convenções de operação da plataforma (Jira controle, HubSpot read-only, quando delegar via `run_playbook`) |
+| `setup` | Conectar/autenticar o connector MCP (Cowork/Desktop/Claude Code) |
+| `ping` | Prova de vida (leitura inofensiva + issue Jira) |
+| `agendamentos` | Criar/editar agendamentos de listas de leads |
+| `estudos-mercado` | Conduzir um Estudo de Mercado judicial (recorte → dataset via `estudo_mercado`) |
+| `estudo-relatorio` | Renderizar o **relatório** do estudo como Artifact branded (design system + editorial Predictus) |
+| `estudo-apresentacao` | Renderizar os **slides** do estudo (KPIs + gráficos) |
+| `estudo-dossie` | Renderizar o **dossiê** de casos por criticidade |
+| `estudo-revisao` | Revisão obrigatória do relatório antes de publicar (barra % > 100%, base errada, especulação) |
+
+O **dataset** (números) vem do servidor (playbook `estudo_mercado`, enriquecimento cadastral em lote);
+a **renderização** branded (relatório/slides/dossiê) é feita por estas skills na sessão do Claude.
 
 ## Aplicações conectadas (via MCP no servidor)
 
