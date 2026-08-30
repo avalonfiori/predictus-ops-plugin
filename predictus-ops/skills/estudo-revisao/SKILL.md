@@ -9,6 +9,12 @@ description: OBRIGATÓRIA antes de entregar/publicar qualquer Estudo de Mercado 
 Não é opcional. Uma única inconsistência (ex.: "104,6% do total") invalida o estudo. Se qualquer
 item falhar: **conserte, e rode a revisão de novo.** Só publique com todos os itens ✓.
 
+> **Defesa em profundidade.** O playbook `estudo_mercado` já roda um **validador determinístico**
+> (`assertEstudoValido`) sobre o dataset e **falha a execução** se um número violar invariantes
+> (contagem > total, partição somando além do universo, percentis fora de ordem etc.) — a garantia
+> que não depende de memória. Esta checklist é a camada da **apresentação e da prosa**, que o código
+> não vê: rótulos, bases nomeadas, colapso de guarda-chuva, ausência de especulação.
+
 ## 1. Percentuais e bases (a causa do erro mais comum)
 
 - [ ] **Nenhum percentual passa de 100%.** Se aparecer, a base está errada.
