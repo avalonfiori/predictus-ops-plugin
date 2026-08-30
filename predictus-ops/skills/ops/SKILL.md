@@ -71,7 +71,7 @@ protegidas por policy-guard no servidor (fail-closed).
 
 - **Lead Score (Predictus):** pontuação de 0 a 100 de lead B2B, por modelo de ML treinado no histórico real de vendas — enriquece a empresa por LinkedIn e Receita Federal. `leadscore_get_lead` para um lead; `leadscore_create_batch` + `leadscore_get_batch` (poll a cada ~30s) para listas, teto de 500. Só disponível quando o servidor tem `LEADSCORE_API_KEY` configurada.
 
-- **Predictus Big Data (base judicial):** Somente leitura — a maior base de processos judiciais do Brasil (630M+ ações) via `predictuslake_count` (conta um recorte, barato), `predictuslake_aggregate` (dimensões quantitativas por agregação ES) e `predictuslake_search` (amostra de até 50 processos). Passe query/aggs ES cru (nested exige `nested`). É a base dos **Estudos de Mercado** — para um estudo, use a skill `estudos-mercado`. Nunca chame de "data lake" para o usuário. Só disponível quando o servidor tem `PREDICTUS_LAKE_USER`/`PASS`.
+- **Predictus Big Data (base judicial):** Somente leitura — a maior base de processos judiciais do Brasil (630M+ ações) via `predictuslake_count` (conta um recorte, barato), `predictuslake_aggregate` (dimensões quantitativas por agregação ES) e `predictuslake_search` (amostra de até 50 processos). Passe query/aggs ES cru (nested exige `nested`). `count`/`aggregate` exigem **janela de tempo** na query (`range` em `dataDistribuicao`) — se o usuário não deu o período, pergunte. É a base dos **Estudos de Mercado** — para um estudo, use a skill `estudos-mercado`. Nunca chame de "data lake" para o usuário. Só disponível quando o servidor tem `PREDICTUS_LAKE_USER`/`PASS`.
 
 ## Pipelines combinados
 

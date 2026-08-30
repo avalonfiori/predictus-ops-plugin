@@ -61,14 +61,20 @@ a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Da
 
 1. **Escopar o recorte** conversando com o usuário. Perguntas que importam:
    - **Tema/setor** e como ele aparece no processo (parte ré? assunto? ramo do direito? classe?).
-   - **Janela** de tempo (`dataDistribuicao`).
+   - **Janela** de tempo (`dataDistribuicao`) — **obrigatória**. Se o usuário não disse o período,
+     **pergunte antes de consultar** (sugira uma janela e peça confirmação; ex.: "2024–2026?").
+     Não invente e não use "a base toda": o servidor recusa consulta sem janela, porque sem ela o
+     Elastic varre os 773M de processos do índice.
    - **Filtros**: UF/tribunal, ramo, segredo de justiça (excluir?).
    - **Profundidade**: só os **números** (quantitativo) ou também a **leitura qualitativa**
      (precisa de IA, roda em segundo plano)? Se qualitativa, **defina COM o usuário quais dimensões
      classificar** — isso muda por estudo (bets → motivo/vício/vulnerabilidade; planos de saúde →
      negativa de cobertura/urgência; trabalhista → vínculo/verbas). Não assuma um conjunto fixo.
-2. **Contar antes de tudo:** `predictuslake_count` com a query montada. **Mostre o total ao usuário**
-   e confirme que o recorte faz sentido (nem 50, nem 2 milhões). Ajuste os filtros com ele.
+2. **Contar antes de tudo:** monte a query com os valores do `dicionario-lawsuits.md` e rode
+   `predictuslake_count` **uma vez**. **Mostre o total ao usuário** e confirme que o recorte faz
+   sentido (nem 50, nem 2 milhões). Ajuste os filtros com ele. Se der 0, o valor do filtro está
+   errado — use a descoberta por `include` do dicionário, não tentativa e erro com `count`.
+   Toda query leva `range` em `dataDistribuicao` — `count`/`aggregate` **recusam** query sem janela.
 3. **Registrar no Jira** (é tarefa de operação): `jira_create_issue` → `In Progress`, e cite a key
    na primeira resposta (convenção da skill `ops`).
 4. **Produzir:**
@@ -88,6 +94,14 @@ a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Da
 
 ## Montando o recorte (query ES)
 
+**Leia `dicionario-lawsuits.md` (nesta skill) ANTES de escrever a primeira query.** Ele traz os
+valores reais dos campos (levantados ao vivo), as receitas de recorte por tema e o protocolo de
+descoberta. Query com valor adivinhado custa uma varredura em 773M de processos — e volta 0.
+
+Regra que quebra todo mundo: **valor de keyword é MAIÚSCULA SEM ACENTO** (`RECUPERACAO JUDICIAL`,
+`CUMPRIMENTO DE SENTENCA`, `DIREITO DO CONSUMIDOR`). Filtro que volta 0 num tema que obviamente
+existe = valor errado; não tente variações no escuro, rode a descoberta por `include` do dicionário.
+
 As tools recebem **query ES crua** (DSL). O servidor já protege: sem `scroll`, `size` limitado,
 timeout de 25s. **Nested exige `nested` query** (partes, movimentos, assuntosCNJ,
 statusPredictus.julgamentos).
@@ -98,7 +112,7 @@ Campos úteis (chave = como filtrar):
 |---|---|
 | Ramo do direito | `statusPredictus.ramoDireito` (ex.: `DIREITO DO CONSUMIDOR`, `DIREITO DO TRABALHO`) |
 | UF / tribunal / justiça | `uf`, `tribunal`, `segmento` |
-| Classe / assunto | `classeProcessual.nome.keyword`, `assuntosCNJ` (nested: `assuntosCNJ.titulo`, `assuntosCNJ.codigoCNJ`) |
+| Classe / assunto | `classeProcessual.nome.keyword`, `assuntosCNJ` (nested: `assuntosCNJ.titulo.keyword`, `assuntosCNJ.codigoCNJ`) — para recortar **tema**, prefira assunto: a classe é fragmentada por tribunal |
 | Janela de tempo | `dataDistribuicao` (range) |
 | Segredo de justiça | `eSegredoJustica` (excluir com `must_not`) |
 | Parte (empresa/pessoa) | `partes` (nested: `partes.nome`, `partes.cnpjRaiz`, `partes.cpf`, `partes.polo` ATIVO/PASSIVO) |
