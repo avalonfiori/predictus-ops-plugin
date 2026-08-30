@@ -36,6 +36,10 @@ a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Da
    natureza jurídica, capital, situação cadastral, ano de fundação — e agregue essas distribuições.
 5. **Branding:** fonte = **Predictus — Big Data** (maior base de processos judiciais do Brasil, 630M+),
    **nunca** "data lake". Logo Predictus (`assets/logo.png`) embutida como data URI no relatório.
+6. **Revisão obrigatória antes de publicar.** SEMPRE rode a skill **`estudo-revisao`** sobre o
+   artefato antes de entregar — ela barra inconsistências (percentual > 100%, base errada em
+   dimensão multivalorada, número não rastreável, especulação, branding/tema). Achou erro: conserte
+   e revise de novo. Só publique com a revisão limpa.
 
 ## Fluxo (siga nesta ordem)
 

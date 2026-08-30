@@ -120,3 +120,6 @@ análise ancorada**:
   suposição). Todo número com N e %. Ano corrente é parcial (`*`).
 - O entregável é o Artifact (self-contained: CSS/logo/dados inline). Diga que o usuário pode
   **exportar em PDF**.
+- **Antes de publicar, rode a skill `estudo-revisao` (OBRIGATÓRIA).** Ela barra % > 100%, base errada
+  em dimensão multivalorada (assuntos/partes → use processos distintos, não nós), número não
+  rastreável, especulação, e desvios de branding/tema. Corrija o que falhar e revise de novo.

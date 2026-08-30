@@ -40,3 +40,5 @@ são as empresas** (razão social + setor + concentração, do MarvinCompanies) 
   `EstudoDataset` do playbook.
 - Nunca invente número; dimensão não computada → slide omitido. Cite universo + fonte; ano parcial
   marcado. O entregável é o Artifact — o usuário exporta PDF.
+
+**Antes de publicar, rode a skill `estudo-revisao` (OBRIGATÓRIA)** — barra % > 100%, base errada, especulação e desvios de branding/tema.

@@ -41,3 +41,5 @@ veio, omita.
 - Tema sensível: aplique o tom da seção "uso responsável"; nunca exponha dado além do que os autos
   públicos e o dataset trazem.
 - Cite o universo (N de M) e a fonte. O entregável é o Artifact — o usuário **exporta PDF**.
+
+**Antes de publicar, rode a skill `estudo-revisao` (OBRIGATÓRIA)** — barra % > 100%, base errada, especulação e desvios de branding/tema.
