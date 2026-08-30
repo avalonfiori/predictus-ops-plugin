@@ -14,10 +14,28 @@ em dados judiciais**, a **maior base de processos judiciais do Brasil** (mais de
 ações**, atualização diária). As tools se chamam `predictuslake_*` internamente, mas **NUNCA** chame
 a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Data".
 
-**A régua é profundidade.** O estudo bom é jornalismo de dados: interpreta os números, traz
-**contexto de fora dos autos** (mercado, regulação, dados setoriais — use `serpapi_search`/Wide
-Search e cite fontes), analisa **quem são as empresas rés** (via MarvinCompanies) e fecha com leitura
-estratégica. Relatório raso (gráfico + uma frase) não serve.
+**A régua é profundidade.** O estudo bom é jornalismo de dados: interpreta os números, analisa
+**quem são as empresas** (via MarvinCompanies) e fecha com leitura estratégica. Relatório raso
+(gráfico + uma frase) não serve.
+
+## Regras de qualidade (valem para TODO estudo)
+
+1. **Profundidade.** A régua é a reportagem de referência (Bets), que tem muitas páginas. Levante
+   dimensões suficientes para um relatório longo: **volume** (por ano + por mês), **geografia** (UF,
+   tribunal, comarca/órgão), **classe/assunto** (`assuntosCNJ`), **valor** (faixas + percentis),
+   **desfechos**, e **perfil das empresas** (setor/CNAE, porte, natureza jurídica, situação, idade).
+   Não pare em 3 gráficos.
+2. **Toda estatística com N absoluto E %** (do universo nomeado). Sem exceção.
+3. **NUNCA inferir ou especular.** Voz de reportagem especial (BBC/NYT), mas cada afirmação sai do
+   dado. Proibido atribuir causa não medida ("reflexo de", "por causa de", "provavelmente"), inventar
+   contexto de mercado/regulação, ou citar número fora do dataset. Contexto externo só se **buscado
+   com `serpapi_search`/Wide Search e citado**; sem fonte, omita.
+4. **Empresas — escolha o polo certo.** Litígio de consumo → analise os **réus (polo PASSIVO)**.
+   Recuperação judicial/execução → a empresa relevante é a **devedora (polo ATIVO)**. Enriqueça por
+   CNPJ via MarvinCompanies (`marvindata_get_company_by_cnpj`): razão social, CNAE (setor), porte,
+   natureza jurídica, capital, situação cadastral, ano de fundação — e agregue essas distribuições.
+5. **Branding:** fonte = **Predictus — Big Data** (maior base de processos judiciais do Brasil, 630M+),
+   **nunca** "data lake". Logo Predictus (`assets/logo.png`) embutida como data URI no relatório.
 
 ## Fluxo (siga nesta ordem)
 

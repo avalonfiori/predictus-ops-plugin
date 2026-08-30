@@ -6,14 +6,15 @@ description: Use para renderizar a APRESENTAÇÃO (slides) de um Estudo de Merca
 # Template — Apresentação do Estudo de Mercado
 
 Renderiza a **apresentação em slides** do estudo como **Artifact HTML branded**. Mesma narrativa
-do relatório, formato de deck. Usa o **mesmo design system Predictus** descrito na skill
-`estudo-relatorio` (logo de `assets/logo.svg`, verde `#12d68a`, base editorial, rodapé "Predictus —
-Big Data Jurídico", âmbar `#d98a2b`). Gráficos via **`dataviz`**; carregue **`artifact-design`** antes.
+do relatório, formato de deck. Usa o **mesmo design system Predictus** definido na skill
+`estudo-relatorio`: **logo** `assets/logo.png` embutida como **data URI** (nunca `<img src>` externo);
+fontes Google `Fraunces`/`Source Serif 4`/`Archivo`; tokens de cor theme-aware; rodapé "Predictus —
+Big Data Jurídico". Gráficos via **`dataviz`**; carregue **`artifact-design`** antes.
 
-**Branding:** a fonte é a **Predictus — Big Data** (maior base de processos judiciais do Brasil,
-630M+ ações), **nunca** "data lake". Logo Predictus no slide de capa. Inclua um slide de **quem são
-as empresas rés** (razão social + concentração, do MarvinCompanies) quando o dataset trouxer
-`empresasRes`.
+**Regras (iguais ao relatório):** fonte = **Predictus — Big Data** (maior base de processos
+judiciais do Brasil, 630M+), **nunca** "data lake"; **todo número com N absoluto E %**; **NUNCA
+inferir/especular** (voz BBC/NYT ancorada no dado). Logo no slide de capa. Inclua um slide de **quem
+são as empresas** (razão social + setor + concentração, do MarvinCompanies) quando houver.
 
 ## Formato
 

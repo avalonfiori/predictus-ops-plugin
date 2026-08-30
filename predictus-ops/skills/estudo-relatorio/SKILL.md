@@ -1,88 +1,115 @@
 ---
 name: estudo-relatorio
-description: Use para renderizar o RELATÓRIO de um Estudo de Mercado Predictus como Artifact branded (o usuário exporta PDF). Consome o dataset/agregações e produz um relatório analítico PROFUNDO, no padrão editorial do estudo de referência "A aposta que virou processo" (Bets).
+description: Use para renderizar o RELATÓRIO de um Estudo de Mercado Predictus como Artifact branded (o usuário exporta PDF). Consome o dataset/agregações e produz um relatório analítico LONGO e PROFUNDO, no padrão editorial de reportagem especial (BBC/NYT), com o design system Predictus e a logo.
 ---
 
-# Template — Relatório do Estudo de Mercado (padrão editorial Predictus)
+# Relatório do Estudo de Mercado — design system + padrão editorial Predictus
 
-Renderiza o **relatório analítico** de um estudo como **Artifact HTML branded**. O usuário exporta
-PDF. Gráficos via **`dataviz`**; carregue **`artifact-design`** antes de escrever o Artifact.
+Renderiza o **relatório** como **Artifact HTML branded**. Carregue **`artifact-design`** antes de
+escrever o Artifact; gráficos via **`dataviz`**.
 
-> **A régua é o estudo de referência** `A aposta que virou processo` (Bets). Não é um dump de
-> tabelas: é **jornalismo de dados** — narrativa que interpreta os números, traz contexto de fora
-> dos autos, nomeia anomalias e termina com leitura estratégica. Se o resultado parecer "raso"
-> (gráfico + uma frase por seção), está errado.
+> **Régua:** o estudo de referência `A aposta que virou processo` (Bets) tem **muitas páginas** de
+> narrativa densa. Um relatório curto/raso (gráfico + uma frase por seção) **está errado**. O produto
+> é uma **reportagem especial de dados** — profunda, longa, ancorada.
 
-## Marca e identidade (obrigatório)
+## 1. Design system Predictus (obrigatório — não improvisar outro)
 
-- **Nome correto:** **Predictus — Big Data e inteligência em dados judiciais**, "a **maior base de
-  processos judiciais do Brasil**, com mais de **630 milhões de ações** mapeadas e atualização
-  diária". **NUNCA** escreva "data lake" no relatório.
-- **Logo:** inclua a logo da Predictus no cabeçalho — **inline o SVG de `assets/logo.svg`** (raiz do
-  plugin). Se não conseguir ler o arquivo, use o wordmark **PREDICTUS** em caixa-alta na cor da marca.
-- **Design system:** verde Predictus **`#12d68a`** como acento (régua de seção, logo, destaques);
-  base editorial (fundo off-white `#faf9f7`, tinta `#1a1a1a`, cinza `#6b6b6b`); **serifada** nos
-  títulos (Georgia/Playfair), sans no corpo; medida ~64ch; muito respiro. Âmbar **`#d98a2b`** como
-  acento secundário (ex.: interior vs capital). **Rodapé em toda página:** "Predictus — Big Data
-  Jurídico" + `predictus.inf.br`. Tabelas zebradas, números à direita. Theme-aware e responsivo
-  (`artifact-design`); tabelas/gráficos largos rolam no próprio container.
+**Logo.** No cabeçalho (masthead), **embuta a logo** `assets/logo.png` (raiz do plugin) como
+**data URI** `data:image/png;base64,…` — a CSP do Artifact bloqueia imagem por URL externa, então
+NUNCA use `<img src="https://…">`; leia o arquivo e inline em base64. Altura ~34–44px.
 
-## Voz editorial
+**Tipografia (Google Fonts — único host de fonte permitido):**
+```html
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..900&family=Source+Serif+4:opsz,wght@8..60,400..600&family=Archivo:wght@500..800&display=swap">
+```
+- **Display/títulos:** `Fraunces` (serifada editorial, alto contraste) — h1/h2/números-manchete.
+- **Corpo:** `Source Serif 4` (leitura de reportagem) — texto corrido, ~66ch.
+- **Rótulos/eyebrows/tabelas/dados:** `Archivo` (grotesca) com `font-variant-numeric: tabular-nums`.
+- Sempre com fallback real (`Fraunces, Georgia, serif` etc.). `text-wrap: balance` nos títulos.
 
-- **Abra com um gancho concreto** — um único número/fato que resume a história (como "Em fevereiro
-  de 2018, um processo; em março de 2026, 1.004"). Nada de "Este relatório apresenta...".
-- **Interprete, não descreva.** Cada número vem com leitura: o que significa, por que importa, o que
-  é anômalo ("não é aceleração, é mudança de regime"; z-scores; sazonalidade; sobre-representação).
-- **Frases curtas e afirmativas**, tom de investigação séria. Português.
-- Feche com um parágrafo **ressonante** que amarra o achado central.
+**Paleta — tokens theme-aware (não é o default creme+serif+accent; é broadsheet de dados).**
+Defina TODAS as cores como tokens no `:root` (claro), redefina no dark. Nunca declare cor só dentro
+de media/[data-theme].
+```css
+:root{
+  --paper:#f5f6f4; --ink:#16191c; --muted:#5a6167; --hair:#e2e4e0; --card:#ffffff;
+  --accent:#0f9d63;        /* verde Predictus legível p/ texto/régua */
+  --brand:#12d68a;         /* verde vivo p/ logo, barras, destaque */
+  --amber:#b4601a;         /* 2ª série de dados, apenas */
+}
+:root:not([data-theme="light"]) @media (prefers-color-scheme: dark){ /* use o padrão do artifact-design */ }
+:root[data-theme="dark"], :root:not([data-theme="light"]) { }
+/* dark: --paper:#111417; --ink:#eef0ee; --muted:#9aa1a3; --hair:#262b2e; --card:#171b1e;
+        --accent:#2ee39a; --brand:#2ee39a; --amber:#d98a2b; */
+```
+`body` pinta `background:var(--paper)` explícito. Régua de seção em `--accent`. Rodapé em toda a
+extensão: **"Predictus — Big Data Jurídico" · predictus.inf.br**.
 
-## Estrutura (espelha o relatório de referência)
+**Layout.** Coluna única de leitura (~66ch) para a prosa; blocos de dado full-width; masthead com
+logo + eyebrow. Ritmo vertical generoso. Tabelas/gráficos largos rolam em container próprio
+(`overflow-x:auto`); a página nunca rola na horizontal. Numeração de seção (01/02…) só se a ordem
+significar algo — em geral use **eyebrows curtos**, não números.
 
-1. **Cabeçalho** — logo Predictus + kicker "Estudo Exclusivo / Big Data Jurídico" + **título** forte
-   + linha-fina (o que N processos revelam) + a assinatura da base (630M+, atualização diária).
-2. **Em síntese** — parágrafo/box denso com os 5-7 achados-chave em números (não bullets soltos).
-3. **A abertura narrativa** — o gancho + por que isso chegou aos tribunais.
-4. **Como este estudo foi feito** — recorte, método (agregação para o quantitativo; classificação por
-   LLM em modo estrito para o qualitativo, com **% de confiança**), universo, e o `*` de ano parcial.
-5. **Contexto — antes de virar processo** *(quando fizer sentido)*: traga **dados de fora dos autos**
-   que enquadram o fenômeno (tamanho de mercado, regulação, dados setoriais/sanitários/econômicos).
-   Use `serpapi_search`/Wide Search para fundamentar e **cite as fontes**. É o que dá densidade.
-6. **As dimensões** — uma seção CADA, com figura + tabela + **análise interpretativa** (2-4 parágrafos):
-   - **O tempo** — série por ano/mês; nomeie a virada, a aceleração, sazonalidade, o paradoxo.
-   - **O mapa** — macrorregião/UF/tribunal; epicentros, sobre/sub-representação, capital × interior;
-     destaque a presença da **Justiça do Trabalho** (TRTs) se relevante.
-   - **O valor** — faixas de `valorCausa.valor`; base pulverizada × cauda de alto valor; geografia do valor.
-   - **O veredito** — de `julgamentos.tipoJulgamento` × polo; **declare a premissa** (autor no polo
-     ATIVO); taxa de êxito, acordos, o passivo "sem julgamento" como fila em formação.
-   - **Dimensões qualitativas** *(se houve IA)* — uma seção por dimensão da `classificationSpec`
-     (motivo, vulnerabilidade, modalidade…): o que domina, **o que acelera vs. o que amadurece**.
-7. **As empresas rés (via MarvinCompanies)** — quem são os maiores réus: razão social (do CNPJ),
-   **concentração** (top-N respondem por X% das ações), porte/situação cadastral. Ver seção abaixo.
-8. **Temas transversais** *(quando emergirem)* — fraude, publicidade, responsabilização de terceiros, etc.
-9. **Leitura estratégica / recomendações** — 3-4 frentes que os próprios dados apontam.
-10. **Fecho** — o parágrafo ressonante.
-11. **Ficha técnica** — estudo, base, método, confiança, fontes de contexto, observação do ano parcial.
+## 2. Marca e nomenclatura
 
-## As empresas rés — enriquecimento MarvinCompanies
+- Fonte = **Predictus — Big Data e inteligência em dados judiciais**, "a **maior base de processos
+  judiciais do Brasil**, com mais de **630 milhões de ações** mapeadas e atualização diária".
+- **NUNCA** escreva "data lake" no documento.
 
-O dataset traz `empresasRes` = top réus por raiz de CNPJ (polo PASSIVO), já enriquecidos com o
-cadastro (`marvindata_get_company_by_cnpj`: razão social, CNPJ, porte, situação). No relatório:
-- **Nomeie** as maiores rés pela razão social (não só o CNPJ).
-- Mostre a **concentração**: quantas empresas concentram a maior parte das ações.
-- Traga o perfil cadastral quando revelador (ex.: empresa recém-aberta, baixada, capital, sede).
-- Se `cadastro` vier vazio para alguma, use o CNPJ e siga (best-effort).
+## 3. Voz editorial — BBC/NYT, mas SEM INFERIR OU ESPECULAR
 
-## Dados de entrada
+Escreva como uma **reportagem especial de dados**: frases afirmativas, concretas, com ritmo; abra
+cada seção com o achado. **MAS toda afirmação tem que sair do dado do estudo.**
 
-- **Quantitativo (sessão):** buckets de `predictuslake_aggregate` (por_ano, por_uf, por_tribunal,
-  por_ramo, faixas_valor, veredito, por_re). Normalize antes de plotar.
-- **Com dataset (playbook):** o `EstudoDataset` JSON — traz agregações + classificações + `empresasRes`
-  enriquecidas + dossiê. Consuma direto.
+**Proibido (regra dura):**
+- Nenhuma **relação de causa** que não esteja medida ("reflexo do agro", "por causa da pandemia",
+  "devido à crise" → PROIBIDO). Descreva o que os números mostram, não o porquê presumido.
+- Nenhum **contexto externo inventado** (tamanho de mercado, regulação, motivação) a menos que você
+  o tenha **buscado e cite a fonte** (`serpapi_search`/Wide Search). Sem fonte → omita.
+- Nenhum adjetivo especulativo ("provavelmente", "deve refletir", "sugere que…"). 
+- Nenhum número que não esteja no dataset.
 
-## Regras
+**Permitido e desejado:** descrever, comparar e dimensionar os números com vividez ("São Paulo
+concentra 239 ações — 19,5% do total"; "o passivo está no topo: X% das ações informadas passam de
+R$ 1 milhão"). Contexto **factual e datado** só com fonte citada.
 
-- Nunca invente número — só o que veio das agregações/dataset. Dimensão não computada → **omita a
-  seção** (não a preencha). Contexto externo deve ser **fundamentado e com fonte**.
-- Profundidade é o critério de aceite: cada dimensão com análise real, não legenda de gráfico.
-- Cite sempre o universo e a base. Ano corrente é parcial (`*`). O entregável é o Artifact — diga ao
-  usuário que ele pode **exportar em PDF**.
+## 4. Toda estatística: valor absoluto **E** percentual
+
+Regra sem exceção: cada número quantitativo aparece com **N absoluto e % do universo relevante**, e o
+universo é nomeado (ex.: "% do total de N processos"; para valor, "% das ações com valor informado").
+Tabelas têm coluna de N e coluna de %. Barras mostram o N e o % no rótulo.
+
+## 5. Estrutura (longa — espelha a reportagem de referência)
+
+Inclua todas as seções que o dataset suportar; cada uma com figura/tabela **+ 2–4 parágrafos de
+análise ancorada**:
+
+1. **Masthead** — logo + eyebrow ("Estudo exclusivo · Big Data Jurídico") + **título** + linha-fina + assinatura da base (630M+).
+2. **Em síntese** — parágrafo denso com 5–7 achados em números (N e %).
+3. **Abertura** — o achado mais forte, em prosa, sem especular.
+4. **Como este estudo foi feito** — recorte, método (agregação; classificação por LLM em modo estrito com **% de confiança**; enriquecimento cadastral MarvinCompanies), universo, `*` de ano parcial.
+5. **Contexto** *(só se buscado e com fonte)* — dados de fora dos autos, citados. Sem fonte, pule.
+6. **O volume** — série por ano + (quando houver) por mês; descreva a trajetória em números.
+7. **A geografia** — por UF, por tribunal, por comarca/órgão (N e %); concentração.
+8. **A matéria** — classe/assunto (`assuntosCNJ`), ramo do direito.
+9. **O valor** — faixas + mediana/percentis (quando houver); concentração no topo/base.
+10. **Os desfechos** — a partir de `julgamentos`/status; o que está em curso vs decidido.
+11. **Perfil das empresas** *(via MarvinCompanies)* — por **setor (CNAE)**, **porte**, **natureza jurídica**, **situação cadastral**, **idade** — cada um com N e %.
+12. **As maiores empresas** — nomeadas (razão social), com CNPJ, porte, capital, CNAE.
+13. *(se qualitativo)* **Dimensões classificadas** — motivo/vulnerabilidade/etc. da `classificationSpec`.
+14. **Leitura estratégica** — o que os dados apontam (sem extrapolar além deles).
+15. **Ficha técnica** — base, método, confiança, fontes de contexto, observação do ano parcial.
+
+## 6. Dados de entrada
+
+- **Playbook:** o `EstudoDataset` JSON — agregações (com N), classificações, `empresas`/`empresasRes`
+  enriquecidas (setor/porte/situação), distribuições. Consuma direto; calcule os % sobre os totais.
+- **Sessão (quantitativo):** buckets de `predictuslake_aggregate`. Peça dimensões suficientes para as
+  seções acima (volume, geografia, comarca, classe/assunto, valor, empresas) — não pare em 3 gráficos.
+
+## 7. Regras finais
+
+- Profundidade e ancoragem são o critério de aceite. Seção sem dado → **omita** (não preencha com
+  suposição). Todo número com N e %. Ano corrente é parcial (`*`).
+- O entregável é o Artifact (self-contained: CSS/logo/dados inline). Diga que o usuário pode
+  **exportar em PDF**.
