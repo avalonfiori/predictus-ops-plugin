@@ -98,7 +98,12 @@ análise ancorada**:
 5. **Contexto** *(só se buscado e com fonte)* — dados de fora dos autos, citados. Sem fonte, pule.
 6. **O volume** — série por ano + (quando houver) por mês; descreva a trajetória em números.
 7. **A geografia** — por UF, por tribunal, por comarca/órgão (N e %); concentração.
-8. **A matéria** — classe/assunto (`assuntosCNJ`), ramo do direito.
+8. **A matéria** — classe/assunto (`assuntosCNJ`), ramo do direito. `assuntosCNJ` é **hierárquico e
+   não-exclusivo** (um processo tem vários níveis): use processos distintos (`reverse_nested`),
+   rotule "**% dos processos em que aparece**" com nota "não somam 100%", **colapse os guarda-chuva
+   quase universais** (que por definição do recorte aparecem em ~todos) numa frase e mostre na tabela
+   só os assuntos que **diferenciam** (estágios processuais: concurso de credores, administração
+   judicial, etc.).
 9. **O valor** — faixas + mediana/percentis (quando houver); concentração no topo/base.
 10. **Os desfechos** — a partir de `julgamentos`/status; o que está em curso vs decidido.
 11. **Perfil das empresas** *(via MarvinCompanies — SEMPRE)* — traga todas estas dimensões, cada uma com N e % das empresas enriquecidas: **Cidades**, **UFs** (sede), **CNAEs (setor)**, **Faixa de Faturamento**, **Faixa de Funcionários**, **Idade** (ano de fundação), além de **porte**, **natureza jurídica** e **situação cadastral**. Vêm prontas em `empresasPerfil` (`cidades`, `ufs`, `setores`, `faturamento`, `funcionarios`, `idade`, `porte`, `natureza`, `situacao`).
