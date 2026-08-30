@@ -71,6 +71,8 @@ protegidas por policy-guard no servidor (fail-closed).
 
 - **Lead Score (Predictus):** pontuação de 0 a 100 de lead B2B, por modelo de ML treinado no histórico real de vendas — enriquece a empresa por LinkedIn e Receita Federal. `leadscore_get_lead` para um lead; `leadscore_create_batch` + `leadscore_get_batch` (poll a cada ~30s) para listas, teto de 500. Só disponível quando o servidor tem `LEADSCORE_API_KEY` configurada.
 
+- **Data Lake Judicial (Predictus):** Somente leitura — índice `lawsuits` (773M+ processos) via `predictuslake_count` (conta um recorte, barato), `predictuslake_aggregate` (dimensões quantitativas por agregação ES) e `predictuslake_search` (amostra de até 50 processos). Passe query/aggs ES cru (nested exige `nested`). É a base dos **Estudos de Mercado** — para um estudo, use a skill `estudos-mercado`. Só disponível quando o servidor tem `PREDICTUS_LAKE_USER`/`PASS`.
+
 ## Pipelines combinados
 
 Os apps são COMPONENTES: use-os isolados ou encadeados numa tarefa maior.
@@ -86,6 +88,11 @@ validação.
 **Pedido com recorrência ou data** ("toda segunda", "sexta que vem", "todo dia 1") → use a skill
 `agendamentos`: a solicitação vira config salva, com dedupe automático, entrega por e-mail e
 acompanhamento no Jira. Não improvise um cron nem prometa recorrência sem criar o agendamento.
+
+**Pedido de estudo/panorama judicial de um setor ou tema** ("estudo de mercado", "litigância
+contra X", "processos de bets/planos de saúde/bancos") → use a skill `estudos-mercado`: escopa o
+recorte no data lake, valida o tamanho e gera Relatório/Apresentação/Dossiê. Não monte agregação
+judicial na mão sem essa skill.
 
 **Cargo nunca vai literal — expanda em variações.** Os filtros de `title` casam o texto do cargo
 como ele está na base, e dentro da mesma dimensão os valores de `include` são **OR**. Pedir só o
