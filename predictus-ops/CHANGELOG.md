@@ -11,6 +11,9 @@ legível dessas mudanças — agrupe por data de publicação, não por número 
 
 ### Corrigido
 
+- **Fim da amostragem silenciosa na leitura qualitativa**: a classificação por IA cobre o recorte
+  inteiro. Antes um teto de 2.000 processos entrava sozinho — num recorte de 4.869, o estudo saía
+  com 41% classificado sem ninguém ter pedido amostra.
 - **Menos pergunta repetida no escopo**: o período que você já deu no pedido é usado direto, sem
   virar pergunta de novo — e sem sugerir anos que você não citou. "2026 vs 2025" já define a janela
   (ano corrente parcial, comparado com o mesmo período do anterior).

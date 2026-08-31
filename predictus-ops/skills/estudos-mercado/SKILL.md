@@ -103,7 +103,10 @@ a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Da
      classifica com IA, **enriquece TODAS as empresas do polo escolhido via MarvinCompanies (batch de
      CNPJ, em lotes de 10.000 — sem teto)**, gera o dataset).
      Avise: "isso classifica ~N processos com IA, roda em segundo plano" (ordem de grandeza:
-     ~3-4 min para 2.000 processos). **Espere no mesmo turno** com
+     ~3-4 min para 2.000 processos). **Não existe amostra por padrão: classifica o recorte
+     INTEIRO.** Só passe `amostraMax` se o usuário pedir um limite; recorte grande demais se
+     resolve **estreitando o recorte com ele** (janela, UF, assunto), nunca amostrando por conta
+     própria. Se houver limite, o relatório declara "N de M classificados". **Espere no mesmo turno** com
      `get_execution_status({ executionId, waitSeconds: 25 })`, repetindo enquanto vier
      `aindaRodando: true` — **o entregável é você quem monta**, então encerrar o turno
      "prometendo voltar" deixa o estudo órfão (o servidor não avisa a conversa quando termina). Ao
