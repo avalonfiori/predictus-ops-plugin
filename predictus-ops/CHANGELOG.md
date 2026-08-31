@@ -9,6 +9,12 @@ legível dessas mudanças — agrupe por data de publicação, não por número 
 
 ## [Não publicado]
 
+### Corrigido
+
+- **Menos pergunta repetida no escopo**: o período que você já deu no pedido é usado direto, sem
+  virar pergunta de novo — e sem sugerir anos que você não citou. "2026 vs 2025" já define a janela
+  (ano corrente parcial, comparado com o mesmo período do anterior).
+
 ## 2026-08-30
 
 ### Adicionado

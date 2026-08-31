@@ -70,10 +70,15 @@ a fonte de "data lake" para o usuário nem no documento — é "Predictus Big Da
 
 1. **Escopar o recorte** conversando com o usuário. Perguntas que importam:
    - **Tema/setor** e como ele aparece no processo (parte ré? assunto? ramo do direito? classe?).
-   - **Janela** de tempo (`dataDistribuicao`) — **obrigatória**. Se o usuário não disse o período,
-     **pergunte antes de consultar** (sugira uma janela e peça confirmação; ex.: "2024–2026?").
-     Não invente e não use "a base toda": o servidor recusa consulta sem janela, porque sem ela o
-     Elastic varre os 773M de processos do índice.
+   - **Janela** de tempo (`dataDistribuicao`) — **obrigatória**, mas **NÃO reperguntar o que já foi
+     dito**. Se o pedido já traz o período ("2026 vs 2025", "últimos 2 anos", "desde 2024"), use-o
+     e siga; no máximo repita como confirmação de uma linha. Só pergunte quando o período estiver
+     realmente ausente ou ambíguo — e aí sem sugerir anos que o usuário não citou (oferecer "2024"
+     para quem pediu 2025 vs 2026 é ruído). Não invente e não use "a base toda": o servidor recusa
+     consulta sem janela, porque sem ela o Elastic varre os 773M de processos do índice.
+     **"Ano X vs ano Y"** = janela cobrindo os dois anos inteiros; o ano corrente é **parcial (YTD)**
+     e a comparação com o anterior é no **mesmo período** — rotule sempre (ex.: "2026 até 30/08 vs
+     jan–ago 2025").
    - **Filtros**: UF/tribunal, ramo, segredo de justiça (excluir?).
    - **Profundidade**: só os **números** (quantitativo) ou também a **leitura qualitativa**
      (precisa de IA, roda em segundo plano)? Se qualitativa, **defina COM o usuário quais dimensões
